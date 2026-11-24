@@ -14,7 +14,7 @@ signal need_work(kin:String)
 signal added_kin(kin:String)
 signal inv_changed(res:ResourceType,amount:int)
 signal kin_update(target_id: String)
-
+signal removed_kin(id:String)
 func _ready():
 	pass
 	
@@ -33,7 +33,7 @@ func add_npc():
 	kins.append(kin)
 	unemployed.append(kin.id)
 	homeless.append(kin.id)
-	added_kin.emit(kin)
+	added_kin.emit(kin.id)
 
 
 func get_kin(id_):
@@ -83,4 +83,10 @@ func get_kin_info(id_):
 	var kin = get_kin(id_)
 	if kin!=null:
 		return kin.select_info()
+	return null
+
+func get_kin_item(bid:StringName):
+	var c = get_kin(bid)
+	if c != null:
+		return c.get_item()
 	return null

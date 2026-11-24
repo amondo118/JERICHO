@@ -46,3 +46,6 @@ func get_inv_string() -> String:
 
 func get_building_name() -> String:
 	return data.b_name
+
+func get_building_icon() -> Texture:
+	return data.icon

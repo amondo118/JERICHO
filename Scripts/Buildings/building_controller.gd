@@ -33,3 +33,6 @@ func get_name():
 func select_info():
 	return {"id":id,"name":model.get_building_name(),"kinLabel":"Workers " if model.get_type()=="work" else "Residents: ",
 	"kinCount":model.assigned_kin.size(),"job":model.jobTitle,"inv":model.inventory.get_inv_string()}
+
+func get_item():
+	return {"id":id,"icon":model.get_building_icon(),"name":model.get_building_name(),"kinCount":model.assigned_kin.size()}

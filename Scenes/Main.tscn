@@ -12,9 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://mbebcnvbq2wy" path="res://Assets/Icons/Firewood_icon.png" id="6_erwvk"]
 [ext_resource type="Script" uid="uid://c2gdfgcxi663l" path="res://Scripts/ResourceManager/natural_resource_manager.gd" id="6_jw32o"]
 [ext_resource type="Script" uid="uid://8bq8ba538a2" path="res://Scripts/Player/UI/ui_selection_panel.gd" id="7_1p5hy"]
+[ext_resource type="Theme" uid="uid://cqtoomnyycmj7" path="res://Themes/new_theme.tres" id="7_erwvk"]
+[ext_resource type="Script" uid="uid://bxef2mxx0px3t" path="res://Scripts/Player/UI/items_panel.gd" id="8_2w5on"]
 [ext_resource type="Script" uid="uid://ckj6m2n6fm54y" path="res://Scripts/Managers/main_manager.gd" id="10_1p5hy"]
 [ext_resource type="Script" uid="uid://bti0uanqjt1dx" path="res://Scripts/Managers/selection_manager.gd" id="14_h1m7h"]
 [ext_resource type="Script" uid="uid://bfpqohv2lr5v5" path="res://Scripts/Managers/work_manager.gd" id="15_h1m7h"]
+[ext_resource type="Script" uid="uid://8gx5tdbr6d0c" path="res://Scripts/Managers/registry.gd" id="18_346fj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rgh2o"]
 texture = ExtResource("1_idj7w")
@@ -38,17 +41,6 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(0, 16, -352, 16, -352, 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jw32o"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q7vqg"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grg3l"]
-content_margin_left = 4.0
-
-[sub_resource type="Theme" id="Theme_grg3l"]
-default_font_size = 11
-Button/font_sizes/font_size = 9
-HBoxContainer/constants/separation = 19
-Label/font_sizes/font_size = 9
-Label/styles/normal = SubResource("StyleBoxEmpty_grg3l")
-OptionButton/font_sizes/font_size = 11
 
 [node name="Main" type="Node2D" unique_id=442098898]
 
@@ -196,7 +188,21 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RightBar" type="PanelContainer" parent="Ui/Root" unique_id=1439103057]
+[node name="ItemsPanel" type="Control" parent="Ui/Root" unique_id=1766457531]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("7_erwvk")
+script = ExtResource("8_2w5on")
+
+[node name="Open" type="PanelContainer" parent="Ui/Root/ItemsPanel" unique_id=1439103057]
+visible = false
+custom_maximum_size = Vector2(88, 145)
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -208,35 +214,73 @@ offset_top = -72.5
 offset_bottom = 72.5
 grow_horizontal = 0
 grow_vertical = 2
+theme = ExtResource("7_erwvk")
 
-[node name="RightTab" type="TabContainer" parent="Ui/Root/RightBar" unique_id=1667973910]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Root/ItemsPanel/Open" unique_id=1873293211]
 layout_mode = 2
-theme_override_constants/side_margin = 0
-theme_override_font_sizes/font_size = 7
-current_tab = 0
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="K" type="ItemList" parent="Ui/Root/RightBar/RightTab" unique_id=801965802]
+[node name="VBoxContainer" type="VSplitContainer" parent="Ui/Root/ItemsPanel/Open/MarginContainer" unique_id=710213020]
 layout_mode = 2
-theme_override_constants/h_separation = 5
-theme_override_constants/v_separation = -7
-theme_override_constants/line_separation = 7
-theme_override_constants/icon_margin = 0
-theme_override_font_sizes/font_size = 8
-item_count = 1
-icon_scale = 0.3
-item_0/text = "Ember"
-item_0/icon = ExtResource("6_erwvk")
-metadata/_tab_index = 0
+split_offsets = PackedInt32Array(16)
+dragging_enabled = false
+dragger_visibility = 2
+split_offset = 16
 
-[node name="B" type="ItemList" parent="Ui/Root/RightBar/RightTab" unique_id=1014540150]
-visible = false
+[node name="Menu" type="HSplitContainer" parent="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer" unique_id=168639371]
 layout_mode = 2
-metadata/_tab_index = 1
+split_offsets = PackedInt32Array(17, 43)
+dragging_enabled = false
+dragger_visibility = 2
+split_offset = 17
 
-[node name="J" type="ItemList" parent="Ui/Root/RightBar/RightTab" unique_id=706498161]
-visible = false
+[node name="Kin" type="Button" parent="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=2064361374]
+custom_maximum_size = Vector2(-1, 12.295)
 layout_mode = 2
-metadata/_tab_index = 2
+size_flags_horizontal = 0
+text = "K"
+
+[node name="Building" type="Button" parent="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1180443269]
+custom_maximum_size = Vector2(-1, 12.295)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "B"
+
+[node name="Exit" type="Button" parent="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1583605773]
+custom_maximum_size = Vector2(-1, 12.295)
+layout_mode = 2
+size_flags_horizontal = 8
+text = ">"
+
+[node name="Items" type="VBoxContainer" parent="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer" unique_id=2056755765]
+layout_mode = 2
+
+[node name="Closed" type="PanelContainer" parent="Ui/Root/ItemsPanel" unique_id=101404702]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Root/ItemsPanel/Closed" unique_id=1383724437]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Open" type="Button" parent="Ui/Root/ItemsPanel/Closed/MarginContainer" unique_id=791074839]
+layout_mode = 2
+text = "<"
 
 [node name="LeftBar" type="PanelContainer" parent="Ui/Root" unique_id=2064111993]
 clip_contents = true
@@ -285,7 +329,7 @@ anchor_bottom = 1.0
 offset_top = -85.0
 offset_right = 215.0
 grow_vertical = 0
-theme = SubResource("Theme_grg3l")
+theme = ExtResource("7_erwvk")
 script = ExtResource("7_1p5hy")
 
 [node name="Kin" type="Control" parent="Ui/Root/SelectPanel" unique_id=1611708]
@@ -528,14 +572,6 @@ autowrap_trim_flags = 192
 [node name="t" type="Timer" parent="Ui/Root" unique_id=674412004]
 wait_time = 3.0
 
-[node name="Player" type="Node2D" parent="." unique_id=599417799]
-script = ExtResource("4_rgh2o")
-
-[node name="InteractionController" type="Node2D" parent="Player" unique_id=880168407]
-script = ExtResource("2_jw32o")
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=227897141]
-
 [node name="Managers" type="Node2D" parent="." unique_id=1646543157]
 script = ExtResource("10_1p5hy")
 
@@ -554,6 +590,17 @@ script = ExtResource("14_h1m7h")
 [node name="WorkManager" type="Node" parent="Managers" unique_id=1839866556]
 script = ExtResource("15_h1m7h")
 
+[node name="Registry" type="Node" parent="Managers" unique_id=942593679]
+script = ExtResource("18_346fj")
+
+[node name="Player" type="Node2D" parent="." unique_id=599417799]
+script = ExtResource("4_rgh2o")
+
+[node name="InteractionController" type="Node2D" parent="Player" unique_id=880168407]
+script = ExtResource("2_jw32o")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=227897141]
+
 [node name="Pointer-TEMP" type="Node2D" parent="." unique_id=137997137]
 position = Vector2(-217, -117)
 
@@ -563,27 +610,40 @@ y_sort_enabled = true
 [connection signal="timeout" from="Timers/Timer-TEMP" to="Managers/KinLayer" method="_on_timer_temp_timeout"]
 [connection signal="timeout" from="Timers/Tick" to="Managers" method="_on_tick_timeout"]
 [connection signal="assign_kin_to" from="Ui/Root" to="Managers/WorkManager" method="_on_interaction_controller_assign_kin_to"]
+[connection signal="closed" from="Ui/Root/ItemsPanel" to="Ui/Root" method="_on_items_panel_closed"]
+[connection signal="opened" from="Ui/Root/ItemsPanel" to="Ui/Root" method="_on_items_panel_opened"]
+[connection signal="tab_changed" from="Ui/Root/ItemsPanel" to="Ui/Root" method="_on_tab_changed"]
+[connection signal="button_down" from="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu/Kin" to="Ui/Root/ItemsPanel" method="_on_kin_button_down"]
+[connection signal="button_down" from="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu/Building" to="Ui/Root/ItemsPanel" method="_on_building_button_down"]
+[connection signal="button_down" from="Ui/Root/ItemsPanel/Open/MarginContainer/VBoxContainer/Menu/Exit" to="Ui/Root/ItemsPanel" method="_on_exit_button_down"]
+[connection signal="button_down" from="Ui/Root/ItemsPanel/Closed/MarginContainer/Open" to="Ui/Root/ItemsPanel" method="_on_open_button_down"]
 [connection signal="exit_selection" from="Ui/Root/SelectPanel" to="Ui/Root" method="_on_selection_exit_button_down"]
 [connection signal="exit_selection" from="Ui/Root/SelectPanel" to="Managers/SelectionManager" method="_on_exit_selection"]
 [connection signal="button_down" from="Ui/Root/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/Button" to="Ui/Root" method="_on_assign_kin_button"]
 [connection signal="button_down" from="Ui/Root/SelectPanel/MenuBar/Button" to="Ui/Root/SelectPanel" method="_on_button_button_down"]
-[connection signal="build_at" from="Player/InteractionController" to="Managers/BuildingLayer" method="_on_interaction_controller_build_at"]
-[connection signal="building_selected" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_building_selected"]
-[connection signal="deselect" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_deselect"]
-[connection signal="kin_selected" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_kin_selected"]
-[connection signal="to_build" from="Player/InteractionController" to="Managers/BuildingLayer" method="_on_interaction_controller_to_build"]
 [connection signal="on_tick" from="Managers" to="Managers/KinLayer" method="_on_managers_on_tick"]
 [connection signal="on_tick" from="Managers" to="Managers/BuildingLayer" method="_on_managers_on_tick"]
 [connection signal="on_tick" from="Managers" to="Managers/ResourceLayer" method="_on_managers_on_tick"]
-[connection signal="added_kin" from="Managers/KinLayer" to="Ui/Root" method="added_kin"]
+[connection signal="added_kin" from="Managers/KinLayer" to="Managers/Registry" method="_on_new_kin"]
 [connection signal="inv_changed" from="Managers/KinLayer" to="Ui/Root" method="_on_resource_changed"]
 [connection signal="kin_update" from="Managers/KinLayer" to="Managers/SelectionManager" method="_on_kin_update"]
+[connection signal="kin_update" from="Managers/KinLayer" to="Managers/Registry" method="_on_kin_update"]
 [connection signal="need_work" from="Managers/KinLayer" to="Managers/WorkManager" method="_assign_work"]
-[connection signal="added_building" from="Managers/BuildingLayer" to="Ui/Root" method="added_building"]
-[connection signal="building_update" from="Managers/BuildingLayer" to="Managers/SelectionManager" method="_on_building_update"]
+[connection signal="removed_kin" from="Managers/KinLayer" to="Managers/Registry" method="_on_removed_kin"]
+[connection signal="building_added" from="Managers/BuildingLayer" to="Managers/Registry" method="_on_new_building"]
+[connection signal="building_changed" from="Managers/BuildingLayer" to="Managers/Registry" method="_on_building_changed"]
+[connection signal="building_removed" from="Managers/BuildingLayer" to="Managers/Registry" method="_on_building_removed"]
 [connection signal="give_task" from="Managers/BuildingLayer" to="Managers/WorkManager" method="_on_building_layer_give_task"]
 [connection signal="inv_changed" from="Managers/BuildingLayer" to="Ui/Root" method="_on_resource_changed"]
 [connection signal="deselected" from="Managers/SelectionManager" to="Ui/Root" method="_on_deselected"]
 [connection signal="select" from="Managers/SelectionManager" to="Ui/Root/SelectPanel" method="update_info"]
 [connection signal="selected" from="Managers/SelectionManager" to="Ui/Root" method="_on_selected"]
 [connection signal="update" from="Managers/SelectionManager" to="Ui/Root/SelectPanel" method="update_info"]
+[connection signal="added" from="Managers/Registry" to="Ui/Root" method="_on_registry_added"]
+[connection signal="changed" from="Managers/Registry" to="Ui/Root" method="_on_registry_changed"]
+[connection signal="removed" from="Managers/Registry" to="Ui/Root" method="_on_registry_removed"]
+[connection signal="build_at" from="Player/InteractionController" to="Managers/BuildingLayer" method="_on_interaction_controller_build_at"]
+[connection signal="building_selected" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_building_selected"]
+[connection signal="deselect" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_deselect"]
+[connection signal="kin_selected" from="Player/InteractionController" to="Managers/SelectionManager" method="_on_kin_selected"]
+[connection signal="to_build" from="Player/InteractionController" to="Managers/BuildingLayer" method="_on_interaction_controller_to_build"]

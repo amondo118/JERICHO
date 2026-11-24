@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="KinData" format=3 uid="uid://c5cja1iwxlrvd"]
 
+[ext_resource type="Texture2D" uid="uid://bms2hfew456lk" path="res://Assets/Farmer2.png" id="1_2qs7d"]
 [ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://Scripts/Data/resource_type.gd" id="1_ayhur"]
 [ext_resource type="Script" uid="uid://xjj0pim15hgl" path="res://Scripts/Data/kin_data.gd" id="1_ljlvq"]
 [ext_resource type="PackedScene" uid="uid://ca2vpnuvlw2tk" path="res://Scenes/Kin.tscn" id="1_u8xsb"]
@@ -12,4 +13,5 @@ inv = Dictionary[ExtResource("1_ayhur"), int]({
 ExtResource("2_m3rfq"): 0
 })
 max_storage = 1
+icon = ExtResource("1_2qs7d")
 metadata/_custom_type_script = "uid://xjj0pim15hgl"

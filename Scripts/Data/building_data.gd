@@ -8,3 +8,4 @@ class_name BuildingData
 @export var max_storage : int
 @export var marker_offset : Vector2
 @export var jobTitle : String
+@export var icon : CompressedTexture2D

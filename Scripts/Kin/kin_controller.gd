@@ -118,3 +118,7 @@ func get_pos():
 func _villager_arrived():
 	model.position=view.position
 	currentTask=null
+
+
+func get_item():
+	return {"id":id,"icon":model.get_kin_icon(),"name":model.get_kin_name()}

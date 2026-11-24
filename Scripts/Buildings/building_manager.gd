@@ -10,10 +10,11 @@ var controllers: Array[BuildingController] = []
 var to_build: BuildingData = null
 
 signal give_task(building: Building, kin: KinController)
-signal added_building(controller: BuildingController)
 signal inv_changed(res:ResourceType,amount:int)
 
-signal building_update(target_id: String)
+signal building_added(target_id: String)
+signal building_removed(target_id: String)
+signal building_changed(target_id: String)
 
 # --- like KinManager: bootstrap / add / tick ---
 func load_bootstrap(b: Resource) -> void:
@@ -22,10 +23,10 @@ func load_bootstrap(b: Resource) -> void:
 func add_building(res: BuildingData, pos: Vector2) -> BuildingController:
 	var c := BuildingController.new(res, pos, world,controllers.size())
 	c.give_task.connect(func(b, k): give_task.emit(b, k))
-	c.update.connect(func(bid): building_update.emit(bid))
+	c.update.connect(func(bid): building_changed.emit(bid))
 	controllers.append(c)
-	added_building.emit(c)
-	c.model.inventory.changed.connect(func(r,a): inv_changed.emit(r,a); building_update.emit(c.id))
+	building_added.emit(c.id)
+	c.model.inventory.changed.connect(func(r,a): inv_changed.emit(r,a); building_changed.emit(c.id))
 
 	return c
 
@@ -77,3 +78,9 @@ func get_building_name(bid:StringName):
 	if c != null:
 		return c.get_name()
 	return ""
+
+func get_building_item(bid:StringName):
+	var c = get_controller(bid)
+	if c != null:
+		return c.get_item()
+	return null

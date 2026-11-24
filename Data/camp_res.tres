@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://2i4aifs3ioxy" path="res://Scenes/Camp.tscn" id="1_iou0j"]
 [ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://Scripts/Data/resource_type.gd" id="1_lopf3"]
 [ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://Scripts/Data/building_data.gd" id="1_yarmw"]
+[ext_resource type="Texture2D" uid="uid://bhpolnngblr1s" path="res://Assets/Camp.png" id="1_yywo4"]
 
 [resource]
 script = ExtResource("1_yarmw")
@@ -10,4 +11,5 @@ scene = ExtResource("1_iou0j")
 b_name = &"camp"
 marker_offset = Vector2(-5, 14)
 jobTitle = "Rest"
+icon = ExtResource("1_yywo4")
 metadata/_custom_type_script = "uid://yppk5l6awcjg"
