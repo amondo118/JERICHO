@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://cq34e63m64n36"]
+
+[ext_resource type="PackedScene" uid="uid://2i4aifs3ioxy" path="res://scenes/camp.tscn" id="1_iou0j"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="1_lopf3"]
+[ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://scripts/data/building_data.gd" id="1_yarmw"]
+[ext_resource type="Texture2D" uid="uid://bhpolnngblr1s" path="res://assets/Camp.png" id="1_yywo4"]
+
+[resource]
+script = ExtResource("1_yarmw")
+scene = ExtResource("1_iou0j")
+display_name = &"camp"
+marker_offset = Vector2(-5, 14)
+job_title = "Rest"
+icon = ExtResource("1_yywo4")
+metadata/_custom_type_script = "uid://yppk5l6awcjg"

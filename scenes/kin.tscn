@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ca2vpnuvlw2tk"]
+
+[ext_resource type="Script" uid="uid://bv677ayaxufad" path="res://scripts/kin/view_kin.gd" id="1_su7wt"]
+[ext_resource type="Texture2D" uid="uid://c5sa4hx3kq3hv" path="res://assets/Farmer.png" id="2_ixu26"]
+[ext_resource type="Texture2D" uid="uid://bms2hfew456lk" path="res://assets/Farmer2.png" id="3_q6m77"]
+[ext_resource type="Texture2D" uid="uid://b3x0b0pw85y6g" path="res://assets/Farmer_0001.png" id="4_iqjgp"]
+[ext_resource type="Texture2D" uid="uid://b2bypri0odhcr" path="res://assets/Farmer_0002.png" id="5_7vv4n"]
+[ext_resource type="Texture2D" uid="uid://bin6wrvk3gl8r" path="res://assets/Farmer_0003.png" id="6_uux2y"]
+[ext_resource type="Texture2D" uid="uid://dv4fhujl2vn1w" path="res://assets/Farmer_0004.png" id="7_w2vdd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wli2u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ixu26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q6m77")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_iqjgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7vv4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uux2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_w2vdd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wli2u"]
+radius = 4.0
+height = 22.0
+
+[node name="Kin" type="CharacterBody2D" unique_id=523538425 groups=["Kin"]]
+script = ExtResource("1_su7wt")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=467566585]
+path_postprocessing = 1
+path_search_max_distance = 30.0
+avoidance_enabled = true
+radius = 6.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1555346290]
+position = Vector2(3, -14)
+sprite_frames = SubResource("SpriteFrames_wli2u")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.6454516
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1184687043]
+position = Vector2(0, -7)
+shape = SubResource("CapsuleShape2D_wli2u")

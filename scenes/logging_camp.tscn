@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c1v0lv8y74lu3"]
+
+[ext_resource type="Script" uid="uid://dhib7tevp1hb1" path="res://scripts/buildings/view_building.gd" id="1_px5lg"]
+[ext_resource type="Texture2D" uid="uid://cem1rbfbnetfx" path="res://assets/loggingcamp.png" id="2_dsir0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7vqg"]
+size = Vector2(56, 49)
+
+[node name="LoggingCamp" type="Node2D" unique_id=970335192 groups=["Buildings"]]
+z_index = -1
+z_as_relative = false
+script = ExtResource("1_px5lg")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=995769580]
+position = Vector2(8, -4)
+
+[node name="Loggingcamp" type="Sprite2D" parent="." unique_id=1778409730]
+position = Vector2(12, -4)
+texture = ExtResource("2_dsir0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1803378951]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=512453531]
+position = Vector2(14, -6.5)
+shape = SubResource("RectangleShape2D_q7vqg")
