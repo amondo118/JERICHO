@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cvx4uq7w3b753"]
 
 [ext_resource type="Texture2D" uid="uid://da354dba737w7" path="res://assets/Grass.png" id="1_qc4db"]
-[ext_resource type="Script" uid="uid://da7hf6mqdj16w" path="res://scripts/kin/manager_kin.gd" id="2_ys1qc"]
+[ext_resource type="Script" uid="uid://cx0ctlxsbcs37" path="res://scripts/kin/kin_manager.gd" id="2_ys1qc"]
 [ext_resource type="Script" uid="uid://4vvnv6amv47u" path="res://scripts/player/camera.gd" id="3_35xla"]
 [ext_resource type="PackedScene" uid="uid://ca2vpnuvlw2tk" path="res://scenes/kin.tscn" id="3_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://2i4aifs3ioxy" path="res://scenes/camp.tscn" id="5_5wyu1"]

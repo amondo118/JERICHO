@@ -62,10 +62,10 @@ func clear():
 	for child in items.get_children():
 		child.queue_free()
 
-func set_cards(cards:Dictionary):
-	if current_tab =="b":
+func set_cards(cards:Dictionary,tab:String):
+	if current_tab =="b" and tab == current_tab and cards!={}:
 		building_cards=cards.duplicate()
 		rebuild_cards()
-	elif current_tab=="k":
+	elif current_tab=="k" and tab == current_tab and cards!={}:
 		kin_cards=cards.duplicate()
 		rebuild_cards()

@@ -41,8 +41,6 @@ func gather(target: NaturalResource) -> Array[Task]:
 	return task_queue
 	
 
-func get_in_string() -> String:
-	return inventory.get_in_string()
 
 func get_building_name() -> String:
 	return data.display_name

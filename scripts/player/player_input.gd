@@ -25,7 +25,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if selection_changed() == "" and build:
+			if select() == "" and build:
 				build_at.emit(get_global_mouse_position())
 				build = false
 
@@ -63,7 +63,7 @@ func get_id(node: Node) -> String:
 		return node.get_id()
 	return ""
 
-func selection_changed() -> String:
+func select() -> String:
 	var node := pick_under_mouse()
 	selected_id = get_id(node)
 	if selected_id == "":

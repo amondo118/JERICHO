@@ -47,15 +47,14 @@ func get_card(id:String)->Dictionary:
 		return buildings_cards.get(id, {})
 	elif id.begins_with("k"):
 		return kin_cards.get(id, {})
-	else:
-		return {}
+	return {}
 
-func get_cards(current_tab):
+func get_cards(current_tab)-> Dictionary:
 	if current_tab=="b":
 		return buildings_cards
 	elif current_tab == "k":
 		return kin_cards
-
+	return {}
 
 func _on_kin_update(id: String) -> void:
 	kin_info[id] = kin_manager.get_kin_info(id)

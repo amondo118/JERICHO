@@ -18,7 +18,7 @@ func _on_hud_assign_kin_to(target: String) -> void:
 	
 func _on_kin_needs_work(kin:KinController):
 	_assign_work(kin)
-
+	
 
 func _assign_work(kin: KinController):
 	var b: Building = building_manager.get_model(kin.model.work_building)

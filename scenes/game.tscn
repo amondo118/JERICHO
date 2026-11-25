@@ -10,11 +10,11 @@
 [ext_resource type="Script" uid="uid://bxef2mxx0px3t" path="res://scripts/ui/entity_list_panel.gd" id="8_pl11u"]
 [ext_resource type="Script" uid="uid://8bq8ba538a2" path="res://scripts/ui/selection_panel.gd" id="9_bhx41"]
 [ext_resource type="Script" uid="uid://ckj6m2n6fm54y" path="res://scripts/game/game.gd" id="10_qnb83"]
-[ext_resource type="Script" uid="uid://da7hf6mqdj16w" path="res://scripts/kin/manager_kin.gd" id="11_sww3w"]
+[ext_resource type="Script" uid="uid://cx0ctlxsbcs37" path="res://scripts/kin/kin_manager.gd" id="11_sww3w"]
 [ext_resource type="Script" uid="uid://c1o0ncxudw5ot" path="res://scripts/buildings/manager_building.gd" id="12_suyxu"]
-[ext_resource type="Script" uid="uid://c2gdfgcxi663l" path="res://scripts/natural_resources/manger_natural_resource.gd" id="13_sgl2t"]
+[ext_resource type="Script" uid="uid://b20ttny2e2cin" path="res://scripts/natural_resources/natural_resource_manager.gd" id="13_sgl2t"]
 [ext_resource type="Script" uid="uid://bti0uanqjt1dx" path="res://scripts/game/selection_manager.gd" id="14_qouja"]
-[ext_resource type="Script" uid="uid://bfpqohv2lr5v5" path="res://scripts/game/work_manager.gd" id="15_wljb1"]
+[ext_resource type="Script" uid="uid://bfpqohv2lr5v5" path="res://scripts/game/labor_manager.gd" id="15_wljb1"]
 [ext_resource type="Script" uid="uid://8gx5tdbr6d0c" path="res://scripts/game/registry.gd" id="16_v2yb1"]
 [ext_resource type="Script" uid="uid://4vvnv6amv47u" path="res://scripts/player/camera.gd" id="17_js0lu"]
 [ext_resource type="Script" uid="uid://0n6fl7c4gbke" path="res://scripts/player/player_input.gd" id="18_gxtfn"]
@@ -569,7 +569,7 @@ theme_override_font_sizes/font_size = 8
 text = "X"
 autowrap_trim_flags = 192
 
-[node name="LogFadeTimre" type="Timer" parent="Ui/Hud" unique_id=674412004]
+[node name="LogFadeTimer" type="Timer" parent="Ui/Hud" unique_id=674412004]
 wait_time = 3.0
 
 [node name="Game" type="Node2D" parent="." unique_id=1646543157]

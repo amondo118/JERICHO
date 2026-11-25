@@ -2,7 +2,7 @@ class_name BuildingController
 
 
 signal give_task(building: Building, kin: KinController)
-signal selection_updated(target_id: String)
+signal change(target_id: String)
 
 var model: Building
 var view: BuildingView
@@ -18,7 +18,7 @@ func _init(data: BuildingData, pos: Vector2, world: Node2D,id_num:int) -> void:
 
 func assign_kin(kin: KinController) -> bool:
 	model.add_kin(kin)
-	selection_updated.emit(id)
+	change.emit(id)
 	if model.get_type() == "work":
 		give_task.emit(model, kin)
 		return true

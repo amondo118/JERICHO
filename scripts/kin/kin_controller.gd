@@ -17,7 +17,7 @@ var idle_tick = 0
 
 
 signal need_work(kin:KinController)
-signal selection_updated(kin_id:String)
+signal change(kin_id:String)
 
 
 func get_name():
@@ -67,7 +67,7 @@ func do_task(task:Task):
 			model.inventory.transfer_to(task.target,task.resource,task.amount)
 			#print("Depositing",task.amount)
 			current_task=null
-	selection_updated.emit(id)		
+	change.emit(id)		
 	
 
 
@@ -85,7 +85,7 @@ func tick():
 			state_change("returning_home")
 			task_queue = [Task.go_to(model.home_marker)]
 			print("Returning Home")
-			selection_updated.emit(id)	
+			change.emit(id)	
 		else:
 			if current_state != "idle":
 				state_change("idle")
@@ -105,7 +105,7 @@ func assign_building(b_:String,type:String,marker:Vector2):
 		"home":
 			model.home_building=b_
 			model.home_marker=marker
-	selection_updated.emit(id)
+	change.emit(id)
 
 func select_info():
 	return {"id":id,"name":model.name,"home":model.home_building,

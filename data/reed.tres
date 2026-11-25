@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_5qvcs")
-id = &"reed_count"
+id = &"reed"
 display_name = "Reed"
 icon = ExtResource("1_ei0fw")
 metadata/_custom_type_script = "uid://bqb77ygcwsfqw"

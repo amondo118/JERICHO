@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ca2vpnuvlw2tk"]
 
-[ext_resource type="Script" uid="uid://bv677ayaxufad" path="res://scripts/kin/view_kin.gd" id="1_su7wt"]
+[ext_resource type="Script" uid="uid://bjo24k2ekku6p" path="res://scripts/kin/kin_view.gd" id="1_su7wt"]
 [ext_resource type="Texture2D" uid="uid://c5sa4hx3kq3hv" path="res://assets/Farmer.png" id="2_ixu26"]
 [ext_resource type="Texture2D" uid="uid://bms2hfew456lk" path="res://assets/Farmer2.png" id="3_q6m77"]
 [ext_resource type="Texture2D" uid="uid://b3x0b0pw85y6g" path="res://assets/Farmer_0001.png" id="4_iqjgp"]

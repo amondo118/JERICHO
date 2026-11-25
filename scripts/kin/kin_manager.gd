@@ -28,7 +28,7 @@ func _process(_delta):
 func add_kin():
 	var kin = KinController.new(world,controllers.size())
 	kin.need_work.connect(func(k): need_work.emit(k))
-	kin.selection_updated.connect(func(k): kin_changed.emit(k))
+	kin.change.connect(func(k): kin_changed.emit(k))
 	kin.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a))
 	controllers.append(kin)
 	unemployed.append(kin.id)

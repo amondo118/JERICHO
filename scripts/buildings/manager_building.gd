@@ -23,7 +23,7 @@ func load_bootstrap(b: Resource) -> void:
 func add_building(res: BuildingData, pos: Vector2) -> BuildingController:
 	var c := BuildingController.new(res, pos, world,controllers.size())
 	c.give_task.connect(func(b, k): give_task.emit(b, k))
-	c.selection_updated.connect(func(bid): building_changed.emit(bid))
+	c.change.connect(func(bid): building_changed.emit(bid))
 	controllers.append(c)
 	building_added.emit(c.id)
 	c.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a); building_changed.emit(c.id))
