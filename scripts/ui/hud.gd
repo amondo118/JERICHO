@@ -19,7 +19,7 @@ var entity_list_opened: bool = false
 
 
 signal assign_kin_to(target_id: String)
-
+signal select_from_ui(id:String)
 
 
 func _ready() -> void:

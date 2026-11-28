@@ -82,11 +82,5 @@ func _on_managers_on_tick() -> void:
 func get_kin_info(id_):
 	var kin = get_kin(id_)
 	if kin!=null:
-		return kin.select_info()
-	return null
-
-func get_kin_item(bid:StringName):
-	var c = get_kin(bid)
-	if c != null:
-		return c.get_card()
+		return kin.get_info()
 	return null

@@ -7,8 +7,20 @@ signal selection_changed(info:Dictionary)
 signal selection_updated(info:Dictionary)
 signal deselected()
 
-@onready var kin_manager= $"../KinManager"
-@onready var building_manager=$"../BuildingManager"
+
+
+func _on_selected(id:String):
+	if selected_id =="" or selected_id!=id:
+		selection_opened.emit()
+	var info = registry.get_info(id)
+	if info == {}:
+		return
+	match Entity.id_prefix(id):
+		"b":
+			
+		"k":
+			pass
+
 
 func _on_building_selected(target_id: String) -> void:
 	if selected_id =="":
@@ -55,3 +67,15 @@ func _on_building_update(target_id: String) -> void:
 
 func _on_exit_selection() -> void:
 	selected_id=""
+
+
+func _on_registry_added(id: String) -> void:
+	pass # Replace with function body.
+
+
+func _on_registry_changed(id: String) -> void:
+	pass # Replace with function body.
+
+
+func _on_registry_removed(id: String) -> void:
+	pass # Replace with function body.

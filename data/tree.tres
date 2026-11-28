@@ -8,10 +8,10 @@
 [resource]
 script = ExtResource("1_8hkah")
 id = &"tree"
-name = "tree"
+display_name = "Tree"
 scene = ExtResource("2_b1ljr")
 resource = ExtResource("1_0vk3c")
-starting_res = Dictionary[ExtResource("2_8vh7l"), int]({
+starting_inventory = Dictionary[ExtResource("2_8vh7l"), int]({
 ExtResource("1_0vk3c"): 1
 })
 max_storage = 4

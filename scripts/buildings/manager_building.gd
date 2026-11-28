@@ -70,7 +70,7 @@ func _on_player_input_build_at(pos: Vector2) -> void:
 func get_building_info(bid:StringName):
 	var c = get_controller(bid)
 	if c != null:
-		return c.select_info()
+		return c.get_info()
 	return null
 
 func get_building_name(bid:StringName):
@@ -78,9 +78,3 @@ func get_building_name(bid:StringName):
 	if c != null:
 		return c.get_name()
 	return ""
-
-func get_building_item(bid:StringName):
-	var c = get_controller(bid)
-	if c != null:
-		return c.get_card()
-	return null

@@ -30,9 +30,7 @@ func on_tick():
 func get_name():
 	return model.get_building_type()
 
-func select_info():
-	return {"id":id,"name":model.get_building_name(),"kin_label":"Workers " if model.get_type()=="work" else "Residents: ",
+func get_info():
+	return {"id":id,"name":model.get_building_name(),"icon":model.get_building_icon(),
+	"kin_label":"Workers " if model.get_type()=="work" else "Residents: ",
 	"kin_count":model.assigned_kin.size(),"job":model.job_title,"inventory":model.inventory.get_inventory_string()}
-
-func get_card():
-	return {"id":id,"icon":model.get_building_icon(),"name":model.get_building_name(),"kin_count":model.assigned_kin.size()}

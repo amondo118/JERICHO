@@ -107,9 +107,10 @@ func assign_building(b_:String,type:String,marker:Vector2):
 			model.home_marker=marker
 	change.emit(id)
 
-func select_info():
+func get_info():
 	return {"id":id,"name":model.name,"home":model.home_building,
-	"work":model.work_building,"task":current_task.get_info() if current_task!=null else "Idle"}
+	"work":model.work_building,"icon":model.get_kin_icon(),
+	"task":current_task.get_info() if current_task!=null else "Idle"}
 
 func get_pos():
 	model.position=view.position
@@ -118,7 +119,3 @@ func get_pos():
 func _on_view_arrived():
 	model.position=view.position
 	current_task=null
-
-
-func get_card():
-	return {"id":id,"icon":model.get_kin_icon(),"name":model.get_kin_name()}
