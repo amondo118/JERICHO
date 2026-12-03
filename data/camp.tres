@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("1_yarmw")
 scene = ExtResource("1_iou0j")
-display_name = &"camp"
+display_name = &"Camp"
 marker_offset = Vector2(-5, 14)
 job_title = "Rest"
 icon = ExtResource("1_yywo4")

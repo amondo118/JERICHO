@@ -5,7 +5,7 @@ const LOGGINGCAMP_DATA = preload("uid://lc0mnouheex4")
 
 @onready var world: Node2D = $"../../World"
 
-var list := [CAMP_DATA, LOGGINGCAMP_DATA]   # index = build key - 1
+var list := {"Camp":CAMP_DATA,"Loggingcamp": LOGGINGCAMP_DATA}   # index = build key - 1
 var controllers: Array[BuildingController] = []
 var to_build: BuildingData = null
 
@@ -58,9 +58,9 @@ func assign_kin(bid:StringName, kin: KinController) -> bool:
 
 	return false
 
-# --- build mode (signals from PlayerInput) ---
-func _on_player_input_to_build(b: int) -> void:
-	to_build = list[b - 1] if b > 0 else null
+
+func _on_player_input_to_build(name_id: String) -> void:
+	to_build = list.get(name_id,null)
 
 func _on_player_input_build_at(pos: Vector2) -> void:
 	if to_build != null:

@@ -4,6 +4,7 @@ var selected_id := ""
 var selected_building := ""
 var selected_kin := ""
 var build := false
+var building_to_build :=""
 var mouse_query := PhysicsPointQueryParameters2D.new()
 
 signal building_selected(target_id: String)
@@ -28,12 +29,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if select() == "" and build:
 				build_at.emit(get_global_mouse_position())
 				build = false
+				building_to_build=""
 
 
-	if event.is_action_pressed("building_0"):
-		toggle_build(1)
-	elif event.is_action_pressed("building_1"):
-		toggle_build(2)
 
 func toggle_build(id: int) -> void:
 	build = not build
@@ -78,3 +76,13 @@ func select() -> String:
 		building_selected.emit(selected_building)
 		return selected_building
 	return ""  
+
+
+func _on_building_card_panel_build_building(name_id: String) -> void:
+	if name_id==building_to_build:
+		build = not build
+		to_build.emit(name_id if build else "")
+	else:
+		build=true
+		building_to_build=name_id
+		to_build.emit(name_id if build else "")

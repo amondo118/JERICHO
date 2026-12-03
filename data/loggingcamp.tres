@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_dipma")
 scene = ExtResource("1_wcpj4")
-display_name = &"loggingcamp"
+display_name = &"Loggingcamp"
 resource = ExtResource("2_lmlwf")
 starting_inventory = Dictionary[ExtResource("1_lhd26"), int]({
 ExtResource("2_lmlwf"): 0

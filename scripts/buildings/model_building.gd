@@ -16,7 +16,7 @@ func _init(building_data: BuildingData, position_: Vector2 = Vector2.ZERO,_id:St
 	position = position_
 	marker = position_ + data.marker_offset
 	match buildingType:
-		"loggingcamp":
+		"Loggingcamp":
 			type = "work"
 		_:
 			type = "home"

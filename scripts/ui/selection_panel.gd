@@ -27,35 +27,22 @@ func hide_selectionpanel():
 	kin_selection_panel["panel"].hide()
 	building_selection_panel["panel"].hide()
 
-func _on_select_kin(kin:Dictionary,_id:String=""):
-	selected_id=_id
-	kin_selection_panel["name"].text = kin["name"]
-	kin_selection_panel["home"].text = kin["home"]
-	kin_selection_panel["work"].text = kin["work"]
-	kin_selection_panel["task"].text = kin["task"]
-	
-func _on_select_building(building:Dictionary,_id:String=""):
-	selected_id=_id
-	building_selection_panel["name"].text= building["name"]
-	building_selection_panel["kin_label"].text= building["kin_label"]
-	building_selection_panel["kin_count"].text= String.num_int64(building["kin_count"])
-	building_selection_panel["job"].text= building["job"]
-	building_selection_panel["inventory"].text= building["inventory"]
-
-
-func update_info(info:Dictionary):
-	if info["id"].begins_with("k"):
-		building_selection_panel["panel"].hide()
-		kin_selection_panel["panel"].show()
-		_on_select_kin(info,info["id"])
-	elif info["id"].begins_with("b"):
-		kin_selection_panel["panel"].hide()
-		building_selection_panel["panel"].show()
-		_on_select_building(info,info["id"])
-
-
-
-
+func _on_select(info:Dictionary):
+	selected_id=info["id"]
+	match Entity.id_prefix(selected_id):
+		"k":
+			building_selection_panel["panel"].hide()
+			kin_selection_panel["panel"].show()
+			
+			for i in info.keys():
+				if kin_selection_panel.has(i):
+					kin_selection_panel[i].text=info[i]
+		"b":
+			kin_selection_panel["panel"].hide()
+			building_selection_panel["panel"].show()
+			for i in info.keys():
+				if building_selection_panel.has(i):
+					building_selection_panel[i].text=info[i]
 
 
 func _on_button_button_down() -> void:

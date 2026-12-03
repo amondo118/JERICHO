@@ -33,4 +33,4 @@ func get_name():
 func get_info():
 	return {"id":id,"name":model.get_building_name(),"icon":model.get_building_icon(),
 	"kin_label":"Workers " if model.get_type()=="work" else "Residents: ",
-	"kin_count":model.assigned_kin.size(),"job":model.job_title,"inventory":model.inventory.get_inventory_string()}
+	"kin_count":String.num_int64(model.assigned_kin.size()),"job":model.job_title,"inventory":model.inventory.get_inventory_string()}
