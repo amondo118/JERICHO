@@ -68,7 +68,7 @@ navigation_polygon = SubResource("NavigationPolygon_ssvqc")
 
 [node name="Ui" type="CanvasLayer" parent="." unique_id=627182714]
 
-[node name="Hud" type="Control" parent="Ui" unique_id=77352621]
+[node name="Hud" type="Control" parent="Ui" unique_id=1409212158]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -79,9 +79,10 @@ grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 mouse_filter = 2
+theme = ExtResource("7_e1j6l")
 script = ExtResource("2_264po")
 
-[node name="TopBar" type="PanelContainer" parent="Ui/Hud" unique_id=1864159274]
+[node name="TopBar" type="PanelContainer" parent="Ui/Hud" unique_id=376864697]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -92,104 +93,100 @@ offset_bottom = 48.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jw32o")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/TopBar" unique_id=909205653]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/TopBar" unique_id=1205654459]
 layout_mode = 2
 size_flags_horizontal = 4
 alignment = 1
 
-[node name="Log" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=1668311557]
+[node name="Log" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=1816158159]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(0.795, 0.795)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Log" unique_id=214186960]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Log" unique_id=813994283]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 theme_override_constants/separation = -7
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Log/VBoxContainer" unique_id=792871802]
+[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Log/VBoxContainer" unique_id=1709802862]
 custom_minimum_size = Vector2(0.035, 0)
 layout_mode = 2
 texture = ExtResource("3_1kice")
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Log/VBoxContainer" unique_id=1481511217]
+[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Log/VBoxContainer" unique_id=1789021942]
 layout_mode = 2
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Stone" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=754347159]
+[node name="Stone" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=155595916]
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_scale = Vector2(0.795, 0.795)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Stone" unique_id=1640799109]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Stone" unique_id=99570625]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 theme_override_constants/separation = -7
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Stone/VBoxContainer" unique_id=265349]
+[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Stone/VBoxContainer" unique_id=210928200]
 custom_minimum_size = Vector2(0.035, 0)
 layout_mode = 2
 texture = ExtResource("4_5newe")
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Stone/VBoxContainer" unique_id=239651370]
+[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Stone/VBoxContainer" unique_id=1539838271]
 layout_mode = 2
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Reed" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=251987272]
+[node name="Reed" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=1107890571]
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_scale = Vector2(0.795, 0.795)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Reed" unique_id=1371123213]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Reed" unique_id=1913399638]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 theme_override_constants/separation = -7
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Reed/VBoxContainer" unique_id=1230153444]
+[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Reed/VBoxContainer" unique_id=1008638012]
 custom_minimum_size = Vector2(0.035, 0)
 layout_mode = 2
 texture = ExtResource("5_37s47")
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Reed/VBoxContainer" unique_id=1304508891]
+[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Reed/VBoxContainer" unique_id=876834193]
 layout_mode = 2
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Firewood" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=203921142]
+[node name="Firewood" type="PanelContainer" parent="Ui/Hud/TopBar/HBoxContainer" unique_id=38637990]
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_scale = Vector2(0.795, 0.795)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Firewood" unique_id=631411882]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/TopBar/HBoxContainer/Firewood" unique_id=1364657174]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 theme_override_constants/separation = -7
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Firewood/VBoxContainer" unique_id=1120092031]
+[node name="TextureRect" type="TextureRect" parent="Ui/Hud/TopBar/HBoxContainer/Firewood/VBoxContainer" unique_id=744665826]
 custom_minimum_size = Vector2(0.035, 0)
 layout_mode = 2
 texture = ExtResource("6_bt5mj")
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Firewood/VBoxContainer" unique_id=954905029]
+[node name="Label" type="Label" parent="Ui/Hud/TopBar/HBoxContainer/Firewood/VBoxContainer" unique_id=1705008485]
 layout_mode = 2
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="EntityListPanel" type="Control" parent="Ui/Hud" unique_id=1766457531]
+[node name="EntityListPanel" type="Control" parent="Ui/Hud" unique_id=413232140]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 6
@@ -202,7 +199,7 @@ grow_vertical = 2
 theme = ExtResource("7_e1j6l")
 script = ExtResource("8_pl11u")
 
-[node name="Open" type="PanelContainer" parent="Ui/Hud/EntityListPanel" unique_id=1439103057]
+[node name="Open" type="PanelContainer" parent="Ui/Hud/EntityListPanel" unique_id=1680931096]
 visible = false
 custom_maximum_size = Vector2(88, 145)
 layout_mode = 1
@@ -218,57 +215,57 @@ grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("7_e1j6l")
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/EntityListPanel/Open" unique_id=1873293211]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/EntityListPanel/Open" unique_id=1928580016]
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="VBoxContainer" type="VSplitContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer" unique_id=710213020]
+[node name="VBoxContainer" type="VSplitContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer" unique_id=2030887965]
 layout_mode = 2
 split_offsets = PackedInt32Array(16)
 dragging_enabled = false
 dragger_visibility = 2
 split_offset = 16
 
-[node name="Menu" type="HSplitContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer" unique_id=168639371]
+[node name="Menu" type="HSplitContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer" unique_id=599261504]
 layout_mode = 2
 split_offsets = PackedInt32Array(17, 43)
 dragging_enabled = false
 dragger_visibility = 2
 split_offset = 17
 
-[node name="Building" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1180443269]
+[node name="Building" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1636253467]
 custom_maximum_size = Vector2(-1, 12.295)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "B"
 
-[node name="Kin" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=2064361374]
+[node name="Kin" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1363665607]
 custom_maximum_size = Vector2(-1, 12.295)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "K"
 
-[node name="Exit" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=1583605773]
+[node name="Exit" type="Button" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu" unique_id=820239391]
 custom_maximum_size = Vector2(-1, 12.295)
 layout_mode = 2
 size_flags_horizontal = 8
 text = ">"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer" unique_id=1959606344]
+[node name="ScrollContainer" type="ScrollContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer" unique_id=892015507]
 layout_mode = 2
 theme_override_constants/scrollbar_h_separation = -5
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
-[node name="List" type="VBoxContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/ScrollContainer" unique_id=193830430]
+[node name="List" type="VBoxContainer" parent="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/ScrollContainer" unique_id=907523336]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Closed" type="PanelContainer" parent="Ui/Hud/EntityListPanel" unique_id=101404702]
+[node name="Closed" type="PanelContainer" parent="Ui/Hud/EntityListPanel" unique_id=199504035]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -281,18 +278,18 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/EntityListPanel/Closed" unique_id=1383724437]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/EntityListPanel/Closed" unique_id=608128386]
 layout_mode = 2
 theme_override_constants/margin_left = 2
 theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 2
 
-[node name="Open" type="Button" parent="Ui/Hud/EntityListPanel/Closed/MarginContainer" unique_id=791074839]
+[node name="Open" type="Button" parent="Ui/Hud/EntityListPanel/Closed/MarginContainer" unique_id=559480619]
 layout_mode = 2
 text = "<"
 
-[node name="BuildingCardPanel" type="HBoxContainer" parent="Ui/Hud" unique_id=1176612176]
+[node name="BuildingCardPanel" type="HBoxContainer" parent="Ui/Hud" unique_id=785700835]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -304,255 +301,218 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("9_264po")
 
-[node name="SelectPanel" type="PanelContainer" parent="Ui/Hud" unique_id=1179386517]
+[node name="SelectPanel" type="PanelContainer" parent="Ui/Hud" unique_id=1613764517]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = -1
 anchor_top = 1.0
+anchor_right = 0.01875
 anchor_bottom = 1.0
-offset_top = -85.0
-offset_right = 215.0
+offset_left = 5.0
+offset_top = -108.0
+offset_right = 196.0
+offset_bottom = -6.0
 grow_vertical = 0
 theme = ExtResource("7_e1j6l")
 script = ExtResource("9_bhx41")
+metadata/_edit_use_anchors_ = true
 
-[node name="Kin" type="Control" parent="Ui/Hud/SelectPanel" unique_id=1611708]
+[node name="Building" type="MarginContainer" parent="Ui/Hud/SelectPanel" unique_id=750136635]
 visible = false
 layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin" unique_id=1314042448]
-layout_mode = 0
-offset_right = 206.0
-offset_bottom = 85.0
 size_flags_vertical = 3
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer" unique_id=433358728]
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/SelectPanel/Building" unique_id=816920550]
 layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=1094315838]
+[node name="PanelContainer" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=440245436]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer" unique_id=440702171]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer" unique_id=231539777]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1378423577]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer/MarginContainer" unique_id=924510146]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=19520451]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Name:"
-
-[node name="Name1" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1125078996]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Adim"
-
-[node name="PanelContainer4" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=1532150806]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer4" unique_id=1939627047]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer" unique_id=685872958]
-layout_mode = 2
-
-[node name="Home" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=1151412143]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Home:"
-
-[node name="Home1" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=892361272]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Camp"
-
-[node name="PanelContainer5" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=1462473020]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer5" unique_id=878976943]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer" unique_id=2084175188]
-layout_mode = 2
-
-[node name="Work" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=1500666538]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Job"
-
-[node name="Work1" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=126713579]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Logingcamp"
-
-[node name="PanelContainer6" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=1098353993]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer6" unique_id=1979134323]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer" unique_id=1256696998]
-layout_mode = 2
-
-[node name="Task" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=2142472158]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Doing:"
-
-[node name="Task1" type="Label" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=300627447]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Going to tree"
-
-[node name="PanelContainer2" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=353178061]
-layout_mode = 2
-
-[node name="PanelContainer3" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/MarginContainer/VBoxContainer" unique_id=393727569]
-layout_mode = 2
-
-[node name="Building" type="Control" parent="Ui/Hud/SelectPanel" unique_id=1955892367]
-visible = false
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building" unique_id=1117649785]
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -106.5
-offset_right = 95.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer" unique_id=1983739099]
-layout_mode = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=1250866452]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer" unique_id=426725369]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1548694637]
-layout_mode = 2
-
-[node name="Name" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1485481554]
+[node name="Name" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1142831420]
 custom_minimum_size = Vector2(86.57, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Name:"
 
-[node name="Type1" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1994465296]
+[node name="Type1" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=618897848]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Camp"
 
-[node name="PanelContainer4" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=382860937]
+[node name="PanelContainer4" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=2097037345]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4" unique_id=6578594]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4" unique_id=2091062942]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer" unique_id=235065421]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer" unique_id=1346569844]
 layout_mode = 2
 
-[node name="Kin" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=1441127031]
+[node name="Kin" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=1270424363]
 custom_minimum_size = Vector2(86.57, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Worker/tenants"
 
-[node name="kin_count" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=158520361]
+[node name="kin_count" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=363568439]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "0"
 
-[node name="AssignButton" type="Button" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=2010874943]
+[node name="AssignButton" type="Button" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=1918734049]
 layout_mode = 2
 text = "Add"
 
-[node name="PanelContainer5" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=1738185584]
+[node name="PanelContainer5" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=1103223705]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer5" unique_id=1109787758]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer5" unique_id=863404898]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer" unique_id=547687288]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer5/MarginContainer" unique_id=839203346]
 layout_mode = 2
 
-[node name="Work" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=2060580726]
+[node name="Work" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=1830055046]
 custom_minimum_size = Vector2(86.57, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Job"
 
-[node name="Job2" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=1014090434]
+[node name="Job2" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=407622194]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Gathering"
 
-[node name="PanelContainer6" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=1417516813]
+[node name="PanelContainer6" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=204499888]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer6" unique_id=2120292263]
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer6" unique_id=1998750866]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer" unique_id=1701478651]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer6/MarginContainer" unique_id=1149414444]
 layout_mode = 2
 
-[node name="Inv" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=690236338]
+[node name="Inv" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=1629882625]
 custom_minimum_size = Vector2(86.57, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Inventory:"
 
-[node name="Inv1" type="Label" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=1655569254]
+[node name="Inv1" type="Label" parent="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=2041751775]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "log(0)"
 
-[node name="PanelContainer2" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=696781904]
+[node name="PanelContainer2" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=910354374]
 layout_mode = 2
 
-[node name="PanelContainer3" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer" unique_id=1243563581]
+[node name="PanelContainer3" type="PanelContainer" parent="Ui/Hud/SelectPanel/Building/VBoxContainer" unique_id=1456851337]
 layout_mode = 2
 
-[node name="MenuBar" type="MenuBar" parent="Ui/Hud/SelectPanel" unique_id=1433231834]
-custom_minimum_size = Vector2(0.315, 15.38)
+[node name="Kin" type="MarginContainer" parent="Ui/Hud/SelectPanel" unique_id=1217096225]
+visible = false
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-theme_override_constants/h_separation = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 
-[node name="CloseButton" type="Button" parent="Ui/Hud/SelectPanel/MenuBar" unique_id=1754403051]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -8.0
-offset_bottom = 8.0
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(0.715, 0.525)
-pivot_offset = Vector2(5.53, 7.77)
-theme_override_font_sizes/font_size = 8
-text = "X"
-autowrap_trim_flags = 192
+[node name="VBoxContainer" type="VBoxContainer" parent="Ui/Hud/SelectPanel/Kin" unique_id=756996617]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=1040659669]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer" unique_id=1187027973]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer/MarginContainer" unique_id=1825509304]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1527073495]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name:"
+
+[node name="Name1" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1056543049]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Adim"
+
+[node name="PanelContainer4" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=235656884]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer4" unique_id=1127587157]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer4/MarginContainer" unique_id=202044831]
+layout_mode = 2
+
+[node name="Home" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=889063175]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Home:"
+
+[node name="Home1" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer" unique_id=434942592]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camp"
+
+[node name="PanelContainer5" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=874786692]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer5" unique_id=840211772]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer5/MarginContainer" unique_id=1544724078]
+layout_mode = 2
+
+[node name="Work" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=1522145627]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Job"
+
+[node name="Work1" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer" unique_id=1541893894]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Logingcamp"
+
+[node name="PanelContainer6" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=355516503]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer6" unique_id=543821569]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer6/MarginContainer" unique_id=1932607578]
+layout_mode = 2
+
+[node name="Task" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=758093556]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Doing:"
+
+[node name="Task1" type="Label" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer" unique_id=932326828]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Going to tree"
+
+[node name="PanelContainer2" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=2009436516]
+layout_mode = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="Ui/Hud/SelectPanel/Kin/VBoxContainer" unique_id=31311172]
+layout_mode = 2
 
 [node name="Game" type="Node2D" parent="." unique_id=1646543157]
 unique_name_in_owner = true
@@ -600,35 +560,28 @@ y_sort_enabled = true
 [connection signal="timeout" from="Timers/Tick" to="Game" method="_on_tick_timeout"]
 [connection signal="assign_kin_to" from="Ui/Hud" to="Game/LaborSystem" method="_on_hud_assign_kin_to"]
 [connection signal="select_from_ui" from="Ui/Hud" to="Game/SelectionManager" method="_on_selected"]
-[connection signal="_on_select_from_list" from="Ui/Hud/EntityListPanel" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="closed" from="Ui/Hud/EntityListPanel" to="Ui/Hud" method="_on_entity_list_closed"]
 [connection signal="opened" from="Ui/Hud/EntityListPanel" to="Ui/Hud" method="_on_entity_list_opened"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Building" to="Ui/Hud/EntityListPanel" method="_on_building_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Kin" to="Ui/Hud/EntityListPanel" method="_on_kin_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Exit" to="Ui/Hud/EntityListPanel" method="_on_exit_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Closed/MarginContainer/Open" to="Ui/Hud/EntityListPanel" method="_on_open_button_down"]
-[connection signal="build_building" from="Ui/Hud/BuildingCardPanel" to="Player/PlayerInput" method="_on_building_card_panel_build_building"]
-[connection signal="exit_selection" from="Ui/Hud/SelectPanel" to="Ui/Hud" method="_on_selection_exit_button_down"]
-[connection signal="button_down" from="Ui/Hud/SelectPanel/Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/AssignButton" to="Ui/Hud" method="_on_assign_kin_button"]
-[connection signal="button_down" from="Ui/Hud/SelectPanel/MenuBar/CloseButton" to="Ui/Hud/SelectPanel" method="_on_button_button_down"]
+[connection signal="deselected" from="Ui/Hud/SelectPanel" to="Ui/Hud" method="_on_deselected"]
+[connection signal="button_down" from="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/AssignButton" to="Ui/Hud" method="_on_assign_kin_button"]
 [connection signal="on_tick" from="Game" to="Game/KinManager" method="_on_managers_on_tick"]
 [connection signal="on_tick" from="Game" to="Game/NaturalResourceManager" method="_on_managers_on_tick"]
-[connection signal="inventory_changed" from="Game/KinManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="kin_added" from="Game/KinManager" to="Game/Registry" method="_on_register"]
 [connection signal="kin_changed" from="Game/KinManager" to="Game/Registry" method="_on_register"]
-[connection signal="kin_removed" from="Game/KinManager" to="Game/Registry" method="_on_register"]
+[connection signal="kin_removed" from="Game/KinManager" to="Game/Registry" method="_on_unregister"]
 [connection signal="need_work" from="Game/KinManager" to="Game/LaborSystem" method="_assign_work"]
 [connection signal="building_added" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_changed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_removed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="give_task" from="Game/BuildingManager" to="Game/LaborSystem" method="_on_building_layer_give_task"]
-[connection signal="inventory_changed" from="Game/BuildingManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="deselected" from="Game/SelectionManager" to="Ui/Hud" method="_on_deselected"]
 [connection signal="selection_changed" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]
 [connection signal="selection_opened" from="Game/SelectionManager" to="Ui/Hud" method="_on_selected"]
-[connection signal="selection_updated" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]
 [connection signal="changed" from="Game/Registry" to="Game/SelectionManager" method="_on_update"]
-[connection signal="list_changed" from="Game/Registry" to="Ui/Hud/EntityListPanel" method="_on_registry_changed"]
 [connection signal="removed" from="Game/Registry" to="Game/SelectionManager" method="_on_registry_removed"]
 [connection signal="build_at" from="Player/PlayerInput" to="Game/BuildingManager" method="_on_player_input_build_at"]
 [connection signal="building_selected" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_selected"]

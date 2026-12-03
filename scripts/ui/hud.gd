@@ -46,11 +46,11 @@ func _on_selected():
 func _on_deselected():
 	select_panel.visible = false
 
+
 func _on_assign_kin_button() -> void:
 	assign_kin_to.emit(select_panel.selected_id)
 
-func _on_selection_exit_button_down() -> void:
-	_on_deselected()
+
 
 
 func _on_entity_list_closed() -> void:

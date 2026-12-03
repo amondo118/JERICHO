@@ -1,7 +1,7 @@
 extends Control
 @onready var close: PanelContainer = $Closed
 @onready var open: PanelContainer = $Open
-@onready var registry: Node = %Registry
+@onready var registry: Node = $"../../../Game/Registry"
 
 @onready var kin: Button = $Open/MarginContainer/VBoxContainer/Menu/Kin
 @onready var building: Button = $Open/MarginContainer/VBoxContainer/Menu/Building

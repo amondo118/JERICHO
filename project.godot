@@ -21,10 +21,12 @@ gdscript/warnings/enable=false
 
 [display]
 
-window/size/viewport_width=926
-window/size/viewport_height=572
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/initial_position_type=0
-window/stretch/mode="viewport"
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 window/per_pixel_transparency/allowed=true
 

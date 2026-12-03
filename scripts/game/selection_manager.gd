@@ -36,6 +36,7 @@ func _on_update(id:String):
 			if selected_info[i]!=temp[i]:
 				update_info[i]=temp[i]
 		selection_updated.emit(update_info)
+		selected_info = temp
 		print("Updated: ",id)
 		return
 
@@ -43,7 +44,7 @@ func _on_deselect() -> void:
 	selected_id = ""
 	selected_info={}
 	deselected.emit()
-	print("Deselected")
+
 
 
 func _on_exit_selection() -> void:

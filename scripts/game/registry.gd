@@ -21,16 +21,12 @@ func _on_register(id: String) -> void:
 			
 		"k":
 			temp = kin_manager.get_kin_info(id)
-			temp["home"] = building_manager.get_building_name(temp["home"])
-			temp["work"] = building_manager.get_building_name(temp["work"])
+			temp["home"] = infos.get(temp["home"],{}).get("name","")
+			temp["work"] = infos.get(temp["work"],{}).get("name","")
 		_:
 			return
 	if infos.has(id):
-		if infos[id]==temp:
-			infos.erase(id)
-			removed.emit(id)
-			list_changed.emit()
-		else:
+		if infos[id] != temp:
 			infos[id]=temp.duplicate()
 			changed.emit(id)
 	else:
@@ -39,7 +35,12 @@ func _on_register(id: String) -> void:
 		added.emit(id)
 		list_changed.emit()
 	
-
+func _on_unregister(id: String) -> void:
+	if infos.has(id):
+		infos.erase(id)
+		ids.erase(id)
+		removed.emit(id)
+		list_changed.emit()
 
 func get_list(prefix:String)->Array:
 	var list = []

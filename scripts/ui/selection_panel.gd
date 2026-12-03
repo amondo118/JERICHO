@@ -4,23 +4,23 @@ class_name SelectionPanel
 
 @onready var kin_selection_panel :Dictionary={
 	"panel": $Kin,
-	"name": $Kin/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Name1,
-	"home": $Kin/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/Home1,
-	"work":$Kin/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer/Work1,
-	"task":$Kin/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer/Task1
+	"name": $Kin/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Name1,
+	"home": $Kin/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/Home1,
+	"work":$Kin/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer/Work1,
+	"task":$Kin/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer/Task1
 }
 @onready var building_selection_panel:Dictionary ={
 	"panel": $Building,
-	"name":$Building/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Type1,
-	"kin_label":$Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/Kin,
-	"kin_count":$Building/MarginContainer/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/kin_count,
-	"job":$Building/MarginContainer/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer/Job2,
-	"inventory":$Building/MarginContainer/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer/Inv1
+	"name":$Building/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/Type1,
+	"kin_label":$Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/Kin,
+	"kin_count":$Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/kin_count,
+	"job":$Building/VBoxContainer/PanelContainer5/MarginContainer/HBoxContainer/Job2,
+	"inventory":$Building/VBoxContainer/PanelContainer6/MarginContainer/HBoxContainer/Inv1
 }
 
 var selected_id=""
+signal deselected
 
-signal exit_selection()
 
 func hide_selectionpanel():
 	selected_id=""
@@ -47,4 +47,8 @@ func _on_select(info:Dictionary):
 
 func _on_button_button_down() -> void:
 	hide_selectionpanel()
-	exit_selection.emit()
+	deselected.emit()
+
+
+func _on_selected() -> void:
+	pass # Replace with function body.
