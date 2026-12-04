@@ -1,18 +1,18 @@
 extends Button
 
 
-var name_id : String
+var data : BuildingData
 
-signal build_button_down(name_id:String)
+signal build_button_down(building_data: BuildingData)
 
 
 func init(b:BuildingData) -> void:
 	icon = b.icon
 	text = b.display_name
-	name_id = b.display_name
-	print(name_id)
+	data = b
+	print(data.display_name)
 	
 
 
 func _on_button_down() -> void:
-	build_button_down.emit(name_id)
+	build_button_down.emit(data)

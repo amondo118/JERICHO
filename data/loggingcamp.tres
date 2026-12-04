@@ -8,13 +8,15 @@
 
 [resource]
 script = ExtResource("1_dipma")
-scene = ExtResource("1_wcpj4")
+id = &"loggingcamp"
 display_name = &"Loggingcamp"
-resource = ExtResource("2_lmlwf")
+icon = ExtResource("1_pok3u")
+scene = ExtResource("1_wcpj4")
+resources = Array[ExtResource("1_lhd26")]([ExtResource("2_lmlwf")])
 starting_inventory = Dictionary[ExtResource("1_lhd26"), int]({
 ExtResource("2_lmlwf"): 0
 })
 max_storage = 4
+max_kin = 2
 job_title = "Gatherer"
-icon = ExtResource("1_pok3u")
 metadata/_custom_type_script = "uid://yppk5l6awcjg"

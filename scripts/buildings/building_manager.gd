@@ -1,13 +1,10 @@
 extends Node
 
-const CAMP_DATA = preload("uid://cq34e63m64n36")
-const LOGGINGCAMP_DATA = preload("uid://lc0mnouheex4")
+const building_catalog = preload("uid://dwssip0h8dbxf")
 
 @onready var world: Node2D = $"../../World"
 
-var list := {"Camp":CAMP_DATA,"Loggingcamp": LOGGINGCAMP_DATA}   # index = build key - 1
-var controllers: Array[BuildingController] = []
-var to_build: BuildingData = null
+var controllers: Dictionary[StringName, BuildingController] = {}
 
 signal give_task(building: Building, kin: KinController)
 signal inventory_changed(res:ResourceType,amount:int)
@@ -16,56 +13,48 @@ signal building_added(target_id: String)
 signal building_removed(target_id: String)
 signal building_changed(target_id: String)
 
-# --- like KinManager: bootstrap / add / tick ---
-func load_bootstrap(b: Resource) -> void:
-	add_building(CAMP_DATA, b.camp_pos)
+
 
 func add_building(res: BuildingData, pos: Vector2) -> BuildingController:
 	var c := BuildingController.new(res, pos, world,controllers.size())
 	c.give_task.connect(func(b, k): give_task.emit(b, k))
 	c.change.connect(func(bid): building_changed.emit(bid))
-	controllers.append(c)
+	controllers[c.id] = c
 	building_added.emit(c.id)
 	c.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a); building_changed.emit(c.id))
 
 	return c
 
 func on_tick() -> void:
-	for c in controllers:
+	for c in controllers.values():
 		c.on_tick()
 
-# --- like KinManager.get_unassigned / assign_kin ---
 func get_model(bid:StringName) -> Building:
-	if Entity.id_prefix(bid)=="b":
-		var c=controllers[bid.substr(1).to_int()]
-		return c.model
-	return null
+	var c = get_controller(bid)
+	return c.model if c else null
 	
 func get_controller(bid:StringName) -> BuildingController:
-	if Entity.id_prefix(bid)=="b":
-		var c=controllers[bid.substr(1).to_int()]
-		return c
-	return null
+	return controllers.get(bid)
 
 func get_view(bid:StringName) -> Node2D:
-	if Entity.id_prefix(bid)=="b":
-		var c=controllers[bid.substr(1).to_int()]
-		return c.view
-	return null
+	var c = get_controller(bid)
+	return c.view if c else null
 
 func assign_kin(bid:StringName, kin: KinController) -> bool:
 	get_controller(bid).assign_kin(kin)
 
 	return false
 
+func remove_building(bid:StringName) -> void:
+	var c = get_controller(bid)
+	if c != null:
+		c.view.queue_free()
+		controllers.erase(bid)
+		building_removed.emit(bid)
 
-func _on_player_input_to_build(name_id: String) -> void:
-	to_build = list.get(name_id,null)
 
-func _on_player_input_build_at(pos: Vector2) -> void:
-	if to_build != null:
-		add_building(to_build, pos)
-		to_build = null
+func build(data: BuildingData, pos: Vector2) -> void:
+	add_building(data, pos)
 
 func get_building_info(bid:StringName):
 	var c = get_controller(bid)

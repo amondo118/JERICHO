@@ -7,9 +7,12 @@
 
 [resource]
 script = ExtResource("1_yarmw")
-scene = ExtResource("1_iou0j")
+id = &"camp"
 display_name = &"Camp"
-marker_offset = Vector2(-5, 14)
-job_title = "Rest"
 icon = ExtResource("1_yywo4")
+scene = ExtResource("1_iou0j")
+max_kin = 2
+job_title = "Rest"
+category = 1
+marker_offset = Vector2(-5, 14)
 metadata/_custom_type_script = "uid://yppk5l6awcjg"

@@ -1177,7 +1177,7 @@ expand_margin_bottom = 6.0
 
 [resource]
 default_font_size = 11
-Button/font_sizes/font_size = 14
+Button/font_sizes/font_size = 9
 Button/fonts/font = ExtResource("1_xxbg1")
 CodeEdit/colors/background_color = Color(0, 0, 0, 0)
 CodeEdit/colors/bookmark_color = Color(0.5, 0.64, 1, 0.8)

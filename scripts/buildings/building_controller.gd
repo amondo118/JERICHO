@@ -16,11 +16,12 @@ func _init(data: BuildingData, pos: Vector2, world: Node2D,id_num:int) -> void:
 	view.id = id
 	world.add_child(view)
 
+func can_assign_kin() -> bool:
+	return model.assigned_kin.size() < model.data.max_kin
+
 func assign_kin(kin: KinController) -> bool:
-	model.add_kin(kin)
-	change.emit(id)
-	if model.get_type() == "work":
-		give_task.emit(model, kin)
+	if can_assign_kin() and kin not in model.assigned_kin:
+		model.add_kin(kin)
 		return true
 	return false
 
@@ -28,9 +29,9 @@ func on_tick():
 	pass
 
 func get_name():
-	return model.get_building_type()
+	return model.get_display_name()
 
 func get_info():
-	return {"id":id,"name":model.get_building_name(),"icon":model.get_building_icon(),
-	"kin_label":"Workers " if model.get_type()=="work" else "Residents: ",
-	"kin_count":String.num_int64(model.assigned_kin.size()),"job":model.job_title,"inventory":model.inventory.get_inventory_string()}
+	return {"id":id,"name":model.get_display_name(),"icon":model.get_building_icon(),
+	"kin_label":"Workers " if model.get_category()==BuildingData.Category.WORK else "Residents: ",
+	"kin_count":String.num_int64(model.assigned_kin.size()),"job":model.get_job_title(),"inventory":model.inventory.get_inventory_string()}

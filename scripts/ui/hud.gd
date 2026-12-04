@@ -13,32 +13,15 @@ extends Control
 @onready var building_card_panel: HBoxContainer = %BuildingCardPanel
 
 
-
-var last_message:String
-var repeat_count : int = 1
 var entity_list_opened: bool = false
 
 
 signal assign_kin_to(target_id: String)
 signal select_from_ui(id:String)
 
-func load_bootstrap(bootstrap:BootstrapData):
-	
-	building_card_panel.load_cards(bootstrap.building_ress)
 
 
-func _on_resource_changed(resource_type:ResourceType, amount:int):
-	match resource_type.id:
-		"log":
-			log_count.text = String.num_int64(log_count.text.to_int()+amount)
-	
-		"stone":
-			stone_count.text = String.num_int64(stone_count.text.to_int()+amount)
-	
-		"reed":
-			reed_count.text = String.num_int64(reed_count.text.to_int()+amount)
-		"firewood":
-			firewood_count.text = String.num_int64(firewood_count.text.to_int()+amount)
+
 
 func _on_selected():
 	select_panel.visible = true

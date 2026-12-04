@@ -4,7 +4,7 @@ var id : StringName
 var position : Vector2
 var inventory : Inventory
 
-
+signal inventory_changed(res:ResourceType,amount:int)
 
 
 func _init(init :Dictionary={},storage_max :int =0,position_:Vector2=Vector2(0.0,0.0),_id : StringName=""):

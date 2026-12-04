@@ -12,8 +12,9 @@ func _on_hud_assign_kin_to(target: String) -> void:
 	var k_id: String = kin_manager.get_unassigned(b.type)
 	if k_id == "":
 		return
-	if kin_manager.assign_kin(k_id, target, b.type, b.marker):
-		building_manager.assign_kin(target, kin_manager.get_kin(k_id))
+	if not b.can_assign_kin():
+		return
+	if building_manager.assign_kin(target, kin_manager.get_kin(k_id)) and kin_manager.assign_work(k_id, target):
 		print(kin_manager.get_kin(k_id).model.name + " assigned to " + b.get_building_type() + " as " + b.get_type())
 	
 func _on_kin_needs_work(kin:KinController):

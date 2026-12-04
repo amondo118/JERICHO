@@ -17,9 +17,8 @@ func _ready() -> void:
 	
 func load_bootstrap(b:Resource):
 	kin_manager.load_bootstrap(b)
-	building_manager.load_bootstrap(b)
 	resource_manager.load_bootstrap(b)
-	hud.load_bootstrap(b)
+
 
 func _on_tick_timeout() -> void:
 	on_tick.emit()

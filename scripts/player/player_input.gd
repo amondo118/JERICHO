@@ -4,16 +4,16 @@ var selected_id := ""
 var selected_building := ""
 var selected_kin := ""
 var build := false
-var building_to_build :=""
+var building_to_build :BuildingData
 var mouse_query := PhysicsPointQueryParameters2D.new()
 
 signal building_selected(target_id: String)
 signal kin_selected(target_id: String)
 signal deselect
 
+const catalog = preload("uid://dwssip0h8dbxf")
 
-signal to_build(b: int)
-signal build_at(pos: Vector2)
+signal build_at(data: BuildingData, pos: Vector2)
 
 
 const PICK_PRIORITY: Array[String] = ["Kin", "Buildings", "Resources", "Animals", "Ground"]
@@ -27,15 +27,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if select() == "" and build:
-				build_at.emit(get_global_mouse_position())
+				build_at.emit(building_to_build, get_global_mouse_position())
 				build = false
-				building_to_build=""
+				building_to_build=null
 
 
 
 func toggle_build(id: int) -> void:
 	build = not build
-	to_build.emit(id if build else 0)
+	
 
 func get_nodes_under_mouse() -> Array[Node]:
 	mouse_query.position = get_global_mouse_position()
@@ -78,11 +78,10 @@ func select() -> String:
 	return ""  
 
 
-func _on_building_card_panel_build_building(name_id: String) -> void:
-	if name_id==building_to_build:
+func _on_building_card_panel_build_building(building_data: BuildingData) -> void:
+	if building_data == building_to_build:
 		build = not build
-		to_build.emit(name_id if build else "")
 	else:
 		build=true
-		building_to_build=name_id
-		to_build.emit(name_id if build else "")
+		building_to_build=building_data
+		

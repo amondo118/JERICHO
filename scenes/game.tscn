@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://8bq8ba538a2" path="res://scripts/ui/selection_panel.gd" id="9_bhx41"]
 [ext_resource type="Script" uid="uid://ckj6m2n6fm54y" path="res://scripts/game/game.gd" id="10_qnb83"]
 [ext_resource type="Script" uid="uid://cx0ctlxsbcs37" path="res://scripts/kin/kin_manager.gd" id="11_sww3w"]
-[ext_resource type="Script" uid="uid://c1o0ncxudw5ot" path="res://scripts/buildings/manager_building.gd" id="12_suyxu"]
+[ext_resource type="Script" uid="uid://c1o0ncxudw5ot" path="res://scripts/buildings/building_manager.gd" id="12_suyxu"]
 [ext_resource type="Script" uid="uid://b20ttny2e2cin" path="res://scripts/natural_resources/natural_resource_manager.gd" id="13_sgl2t"]
 [ext_resource type="Script" uid="uid://bti0uanqjt1dx" path="res://scripts/game/selection_manager.gd" id="14_qouja"]
 [ext_resource type="Script" uid="uid://bfpqohv2lr5v5" path="res://scripts/game/labor_manager.gd" id="15_wljb1"]
@@ -303,23 +303,18 @@ script = ExtResource("9_264po")
 
 [node name="SelectPanel" type="PanelContainer" parent="Ui/Hud" unique_id=1613764517]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 0.01875
 anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = -108.0
-offset_right = 196.0
-offset_bottom = -6.0
+offset_top = -19.0
 grow_vertical = 0
 theme = ExtResource("7_e1j6l")
 script = ExtResource("9_bhx41")
-metadata/_edit_use_anchors_ = true
 
 [node name="Building" type="MarginContainer" parent="Ui/Hud/SelectPanel" unique_id=750136635]
 visible = false
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 4
@@ -422,6 +417,7 @@ layout_mode = 2
 
 [node name="Kin" type="MarginContainer" parent="Ui/Hud/SelectPanel" unique_id=1217096225]
 visible = false
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 4
@@ -560,16 +556,19 @@ y_sort_enabled = true
 [connection signal="timeout" from="Timers/Tick" to="Game" method="_on_tick_timeout"]
 [connection signal="assign_kin_to" from="Ui/Hud" to="Game/LaborSystem" method="_on_hud_assign_kin_to"]
 [connection signal="select_from_ui" from="Ui/Hud" to="Game/SelectionManager" method="_on_selected"]
+[connection signal="_on_select_from_list" from="Ui/Hud/EntityListPanel" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="closed" from="Ui/Hud/EntityListPanel" to="Ui/Hud" method="_on_entity_list_closed"]
 [connection signal="opened" from="Ui/Hud/EntityListPanel" to="Ui/Hud" method="_on_entity_list_opened"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Building" to="Ui/Hud/EntityListPanel" method="_on_building_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Kin" to="Ui/Hud/EntityListPanel" method="_on_kin_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Open/MarginContainer/VBoxContainer/Menu/Exit" to="Ui/Hud/EntityListPanel" method="_on_exit_button_down"]
 [connection signal="button_down" from="Ui/Hud/EntityListPanel/Closed/MarginContainer/Open" to="Ui/Hud/EntityListPanel" method="_on_open_button_down"]
+[connection signal="build_building" from="Ui/Hud/BuildingCardPanel" to="Player/PlayerInput" method="_on_building_card_panel_build_building"]
 [connection signal="deselected" from="Ui/Hud/SelectPanel" to="Ui/Hud" method="_on_deselected"]
 [connection signal="button_down" from="Ui/Hud/SelectPanel/Building/VBoxContainer/PanelContainer4/MarginContainer/HBoxContainer/AssignButton" to="Ui/Hud" method="_on_assign_kin_button"]
 [connection signal="on_tick" from="Game" to="Game/KinManager" method="_on_managers_on_tick"]
 [connection signal="on_tick" from="Game" to="Game/NaturalResourceManager" method="_on_managers_on_tick"]
+[connection signal="inventory_changed" from="Game/KinManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="kin_added" from="Game/KinManager" to="Game/Registry" method="_on_register"]
 [connection signal="kin_changed" from="Game/KinManager" to="Game/Registry" method="_on_register"]
 [connection signal="kin_removed" from="Game/KinManager" to="Game/Registry" method="_on_unregister"]
@@ -578,13 +577,14 @@ y_sort_enabled = true
 [connection signal="building_changed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_removed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="give_task" from="Game/BuildingManager" to="Game/LaborSystem" method="_on_building_layer_give_task"]
+[connection signal="inventory_changed" from="Game/BuildingManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="deselected" from="Game/SelectionManager" to="Ui/Hud" method="_on_deselected"]
 [connection signal="selection_changed" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]
 [connection signal="selection_opened" from="Game/SelectionManager" to="Ui/Hud" method="_on_selected"]
 [connection signal="changed" from="Game/Registry" to="Game/SelectionManager" method="_on_update"]
+[connection signal="list_changed" from="Game/Registry" to="Ui/Hud/EntityListPanel" method="_on_registry_changed"]
 [connection signal="removed" from="Game/Registry" to="Game/SelectionManager" method="_on_registry_removed"]
 [connection signal="build_at" from="Player/PlayerInput" to="Game/BuildingManager" method="_on_player_input_build_at"]
 [connection signal="building_selected" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="deselect" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_deselect"]
 [connection signal="kin_selected" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_selected"]
-[connection signal="to_build" from="Player/PlayerInput" to="Game/BuildingManager" method="_on_player_input_to_build"]
