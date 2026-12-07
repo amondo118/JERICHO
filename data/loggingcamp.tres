@@ -1,22 +1,23 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://lc0mnouheex4"]
 
-[ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://scripts/data/building_data.gd" id="1_dipma"]
-[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="1_lhd26"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/core/resource_data.gd" id="1_lmah6"]
 [ext_resource type="Texture2D" uid="uid://cem1rbfbnetfx" path="res://assets/loggingcamp.png" id="1_pok3u"]
 [ext_resource type="PackedScene" uid="uid://c1v0lv8y74lu3" path="res://scenes/logging_camp.tscn" id="1_wcpj4"]
 [ext_resource type="Resource" uid="uid://bi6hh631jmirc" path="res://data/log.tres" id="2_lmlwf"]
+[ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://scripts/buildings/building_data.gd" id="5_bajvp"]
 
 [resource]
-script = ExtResource("1_dipma")
+script = ExtResource("5_bajvp")
 id = &"loggingcamp"
 display_name = &"Loggingcamp"
 icon = ExtResource("1_pok3u")
 scene = ExtResource("1_wcpj4")
-resources = Array[ExtResource("1_lhd26")]([ExtResource("2_lmlwf")])
-starting_inventory = Dictionary[ExtResource("1_lhd26"), int]({
+resources = Array[ExtResource("1_lmah6")]([ExtResource("2_lmlwf")])
+starting_inventory = Dictionary[ExtResource("1_lmah6"), int]({
 ExtResource("2_lmlwf"): 0
 })
 max_storage = 4
 max_kin = 2
 job_title = "Gatherer"
+marker_offset = Vector2(1, 1)
 metadata/_custom_type_script = "uid://yppk5l6awcjg"

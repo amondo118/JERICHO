@@ -1,5 +1,5 @@
 extends Node
-
+class_name KinManager
 
 @onready var world: Node2D = $"../../World"
 
@@ -34,7 +34,7 @@ func add_kin():
 	unemployed.append(kin.id)
 	homeless.append(kin.id)
 	kin_added.emit(kin.id)
-
+	
 
 func get_kin(id_):
 	if id_!=null:
@@ -45,21 +45,23 @@ func get_kin(id_):
 func on_tick():#ticker
 	tick_kin()
 	
-func get_unassigned_list(building_type: String)->Array:
-	return unemployed if building_type=="work" else homeless
+func get_unassigned_list(building_type: BuildingData.Category)->Array:
+	return unemployed if building_type==BuildingData.Category.WORK else homeless
 	
-func get_unassigned(building_type):
-	var arr = unemployed if building_type=="work" else homeless
+func get_unassigned(building_type:BuildingData.Category):
+	var arr = unemployed if building_type==BuildingData.Category.WORK else homeless
 	if arr.size()>0:
 		return arr.front()
 	return ""
 	
-func assign_kin(kin:String,building:String,type:String,marker:Vector2)->bool:
-	var arr = unemployed if type=="work" else homeless
+func assign_kin(kin:String,building:String,type:BuildingData.Category,marker:Vector2)->bool:
+	var arr = unemployed if type==BuildingData.Category.WORK else homeless
 	if kin in arr:
+		
 		arr.pop_at(arr.find(kin))
-		get_kin(kin).assign_building(building,type,marker)
-		return true
+		
+		return get_kin(kin).assign_building(building,type,marker)
+		
 	return false
 
 func work_kin(kin,queue):

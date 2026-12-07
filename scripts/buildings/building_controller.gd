@@ -22,8 +22,16 @@ func can_assign_kin() -> bool:
 func assign_kin(kin: KinController) -> bool:
 	if can_assign_kin() and kin not in model.assigned_kin:
 		model.add_kin(kin)
+		change.emit(id)
+		give_task.emit(kin)
 		return true
 	return false
+
+func get_category() -> BuildingData.Category:
+	return model.data.category
+	
+func get_marker():
+	return view.position + model.data.marker_offset
 
 func on_tick():
 	pass

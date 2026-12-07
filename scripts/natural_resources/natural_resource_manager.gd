@@ -1,4 +1,5 @@
 extends Node
+class_name NaturalResourceManager
 
 const TREE_DATA = preload("uid://cxt5gglap60b6")
 @onready var world: Node2D = $"../../World"

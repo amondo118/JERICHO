@@ -1,4 +1,6 @@
 extends Control
+class_name HUD
+
 @onready var registry: Node = %Registry
 
 
@@ -21,7 +23,16 @@ signal select_from_ui(id:String)
 
 
 
-
+func _on_resource_changed(resource_type: String, new_value: int) -> void:
+	match resource_type:
+		"logs":
+			log_count.text = str(new_value)
+		"stone":
+			stone_count.text = str(new_value)
+		"reeds":
+			reed_count.text = str(new_value)
+		"firewood":
+			firewood_count.text = str(new_value)
 
 func _on_selected():
 	select_panel.visible = true

@@ -530,7 +530,7 @@ script = ExtResource("13_sgl2t")
 unique_name_in_owner = true
 script = ExtResource("14_qouja")
 
-[node name="LaborSystem" type="Node" parent="Game" unique_id=1839866556]
+[node name="LaborManager" type="Node" parent="Game" unique_id=1839866556]
 unique_name_in_owner = true
 script = ExtResource("15_wljb1")
 
@@ -554,7 +554,7 @@ y_sort_enabled = true
 
 [connection signal="timeout" from="Timers/Timer-TEMP" to="Game/KinManager" method="_on_timer_temp_timeout"]
 [connection signal="timeout" from="Timers/Tick" to="Game" method="_on_tick_timeout"]
-[connection signal="assign_kin_to" from="Ui/Hud" to="Game/LaborSystem" method="_on_hud_assign_kin_to"]
+[connection signal="assign_kin_to" from="Ui/Hud" to="Game/LaborManager" method="_on_hud_assign_kin_to"]
 [connection signal="select_from_ui" from="Ui/Hud" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="_on_select_from_list" from="Ui/Hud/EntityListPanel" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="closed" from="Ui/Hud/EntityListPanel" to="Ui/Hud" method="_on_entity_list_closed"]
@@ -572,19 +572,20 @@ y_sort_enabled = true
 [connection signal="kin_added" from="Game/KinManager" to="Game/Registry" method="_on_register"]
 [connection signal="kin_changed" from="Game/KinManager" to="Game/Registry" method="_on_register"]
 [connection signal="kin_removed" from="Game/KinManager" to="Game/Registry" method="_on_unregister"]
-[connection signal="need_work" from="Game/KinManager" to="Game/LaborSystem" method="_assign_work"]
+[connection signal="need_work" from="Game/KinManager" to="Game/LaborManager" method="_assign_work"]
 [connection signal="building_added" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_changed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_removed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
-[connection signal="give_task" from="Game/BuildingManager" to="Game/LaborSystem" method="_on_building_layer_give_task"]
+[connection signal="give_task" from="Game/BuildingManager" to="Game/LaborManager" method="_assign_work"]
 [connection signal="inventory_changed" from="Game/BuildingManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="deselected" from="Game/SelectionManager" to="Ui/Hud" method="_on_deselected"]
 [connection signal="selection_changed" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]
 [connection signal="selection_opened" from="Game/SelectionManager" to="Ui/Hud" method="_on_selected"]
+[connection signal="selection_updated" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]
 [connection signal="changed" from="Game/Registry" to="Game/SelectionManager" method="_on_update"]
 [connection signal="list_changed" from="Game/Registry" to="Ui/Hud/EntityListPanel" method="_on_registry_changed"]
 [connection signal="removed" from="Game/Registry" to="Game/SelectionManager" method="_on_registry_removed"]
-[connection signal="build_at" from="Player/PlayerInput" to="Game/BuildingManager" method="_on_player_input_build_at"]
+[connection signal="build_at" from="Player/PlayerInput" to="Game/BuildingManager" method="build"]
 [connection signal="building_selected" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_selected"]
 [connection signal="deselect" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_deselect"]
 [connection signal="kin_selected" from="Player/PlayerInput" to="Game/SelectionManager" method="_on_selected"]

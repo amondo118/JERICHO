@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="NaturalResourceData" format=3 uid="uid://cxt5gglap60b6"]
 
 [ext_resource type="Resource" uid="uid://bi6hh631jmirc" path="res://data/log.tres" id="1_0vk3c"]
-[ext_resource type="Script" uid="uid://b5g7lhhqfcsdu" path="res://scripts/data/natural_resource_data.gd" id="1_8hkah"]
-[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="2_8vh7l"]
+[ext_resource type="Script" uid="uid://b5g7lhhqfcsdu" path="res://scripts/natural_resources/natural_resource_data.gd" id="1_8hkah"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/core/resource_data.gd" id="2_8vh7l"]
 [ext_resource type="PackedScene" uid="uid://dnkp0qwyqtp7j" path="res://scenes/tree.tscn" id="2_b1ljr"]
 
 [resource]

@@ -1,4 +1,5 @@
 extends Node
+class_name SelectionManager
 
 @onready var registry: Node = %Registry
 

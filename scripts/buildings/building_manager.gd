@@ -1,4 +1,5 @@
 extends Node
+class_name BuildingManager
 
 const building_catalog = preload("uid://dwssip0h8dbxf")
 
@@ -6,7 +7,7 @@ const building_catalog = preload("uid://dwssip0h8dbxf")
 
 var controllers: Dictionary[StringName, BuildingController] = {}
 
-signal give_task(building: Building, kin: KinController)
+signal give_task(kin: KinController)
 signal inventory_changed(res:ResourceType,amount:int)
 
 signal building_added(target_id: String)
@@ -17,7 +18,7 @@ signal building_changed(target_id: String)
 
 func add_building(res: BuildingData, pos: Vector2) -> BuildingController:
 	var c := BuildingController.new(res, pos, world,controllers.size())
-	c.give_task.connect(func(b, k): give_task.emit(b, k))
+	c.give_task.connect(func( k): give_task.emit(k))
 	c.change.connect(func(bid): building_changed.emit(bid))
 	controllers[c.id] = c
 	building_added.emit(c.id)
@@ -41,9 +42,9 @@ func get_view(bid:StringName) -> Node2D:
 	return c.view if c else null
 
 func assign_kin(bid:StringName, kin: KinController) -> bool:
-	get_controller(bid).assign_kin(kin)
+	return get_controller(bid).assign_kin(kin)
 
-	return false
+	
 
 func remove_building(bid:StringName) -> void:
 	var c = get_controller(bid)

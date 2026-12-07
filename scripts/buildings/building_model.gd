@@ -29,7 +29,7 @@ func gather(target: NaturalResource) -> Array[Task]:
 	var task_queue: Array[Task] = [
 		Task.go_to(target.marker),
 		Task.get_from(target.inventory, target.resource, 1),
-		Task.go_to(data.marker_offset),
+		Task.go_to(position+data.marker_offset),
 		Task.deposit_to(inventory, target.resource, 1),
 	]
 	return task_queue

@@ -1,13 +1,11 @@
 [gd_resource type="Resource" script_class="ResourceType" format=3 uid="uid://bi6hh631jmirc"]
 
-[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="1_q7srw"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q7srw"]
-load_path = "res://.godot/imported/Log_icon.png-9e216ec38ebf621c0bc7d655ab06af89.ctex"
+[ext_resource type="Texture2D" uid="uid://b6b07v7q7c3cw" path="res://assets/Icons/Log_icon.png" id="1_ei6w2"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/core/resource_data.gd" id="1_q7srw"]
 
 [resource]
 script = ExtResource("1_q7srw")
 id = &"log"
 display_name = "Log"
-icon = SubResource("CompressedTexture2D_q7srw")
+icon = ExtResource("1_ei6w2")
 metadata/_custom_type_script = "uid://bqb77ygcwsfqw"

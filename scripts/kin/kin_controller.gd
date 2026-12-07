@@ -97,15 +97,19 @@ func tick():
 	do_task(current_task)
 	
 	
-func assign_building(b_:String,type:String,marker:Vector2):
+func assign_building(b_:String,type:BuildingData.Category,marker:Vector2):
 	match type:
-		"work":
+		BuildingData.Category.WORK:
 			model.work_building=b_
 			model.work_marker=marker
-		"home":
+			change.emit(id)
+			return true
+		BuildingData.Category.HOME:
 			model.home_building=b_
 			model.home_marker=marker
-	change.emit(id)
+			change.emit(id)
+			return true
+	return false
 
 func get_info():
 	return {"id":id,"name":model.name,"home":model.home_building,

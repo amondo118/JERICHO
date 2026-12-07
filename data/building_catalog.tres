@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="BuildingCatalog" format=3 uid="uid://dwssip0h8dbxf"]
 
-[ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://scripts/data/building_data.gd" id="1_pytpf"]
+[ext_resource type="Script" uid="uid://yppk5l6awcjg" path="res://scripts/buildings/building_data.gd" id="1_im7xu"]
 [ext_resource type="Resource" uid="uid://cq34e63m64n36" path="res://data/camp.tres" id="2_im7xu"]
 [ext_resource type="Script" uid="uid://bkjisf263e3wc" path="res://scripts/buildings/building_catalog.gd" id="2_vsdbr"]
 [ext_resource type="Resource" uid="uid://lc0mnouheex4" path="res://data/loggingcamp.tres" id="3_wvv02"]
 
 [resource]
 script = ExtResource("2_vsdbr")
-buildings = Array[ExtResource("1_pytpf")]([ExtResource("2_im7xu"), ExtResource("3_wvv02")])
+buildings = Array[ExtResource("1_im7xu")]([ExtResource("2_im7xu"), ExtResource("3_wvv02")])
 metadata/_custom_type_script = "uid://bkjisf263e3wc"

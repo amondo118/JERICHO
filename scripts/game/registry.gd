@@ -1,4 +1,6 @@
 extends Node
+class_name Registry
+
 @onready var building_manager = $"../BuildingManager"
 @onready var kin_manager = $"../KinManager"
 

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ResourceType" format=3 uid="uid://ddrpbigxh26bj"]
 
 [ext_resource type="Texture2D" uid="uid://bf4402p0ixjmh" path="res://assets/Icons/Reed_icon.png" id="1_ei0fw"]
-[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="2_5qvcs"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/core/resource_data.gd" id="2_5qvcs"]
 
 [resource]
 script = ExtResource("2_5qvcs")

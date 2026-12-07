@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ResourceType" format=3 uid="uid://c646p1awi288d"]
 
-[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/data/resource_data.gd" id="1_5iklp"]
+[ext_resource type="Script" uid="uid://bqb77ygcwsfqw" path="res://scripts/core/resource_data.gd" id="1_5iklp"]
 [ext_resource type="Texture2D" uid="uid://mbebcnvbq2wy" path="res://assets/Icons/Firewood_icon.png" id="1_vptoq"]
 
 [resource]
