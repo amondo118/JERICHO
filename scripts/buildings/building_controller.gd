@@ -1,4 +1,8 @@
 class_name BuildingController
+extends Node
+
+
+
 
 
 signal give_task(building: Building, kin: KinController)
@@ -8,13 +12,11 @@ var model: Building
 var view: BuildingView
 var id : StringName
 
-func _init(data: BuildingData, pos: Vector2, world: Node2D,id_num:int) -> void:
-	id ="b"+String.num_int64(id_num)
-	model = Building.new(data, pos,id)
-	view = data.scene.instantiate() as BuildingView
+func _init(data: BuildingData, pos: Vector2):
+	model = Building.new(data,pos)
+	view = data.scene.instantiate()
 	view.position = pos
 	view.id = id
-	world.add_child(view)
 
 func can_assign_kin() -> bool:
 	return model.assigned_kin.size() < model.data.max_kin
@@ -30,11 +32,9 @@ func assign_kin(kin: KinController) -> bool:
 func get_category() -> BuildingData.Category:
 	return model.data.category
 	
-func get_marker():
-	return view.position + model.data.marker_offset
 
 func on_tick():
-	pass
+	model.position = view.position
 
 func get_name():
 	return model.get_display_name()

@@ -6,7 +6,7 @@ class_name KinManager
 
 var state = 0
 
-var controllers: Array[KinController]
+var controllers: Dictionary[StringName,KinController]
 var unemployed: Array[String]
 var homeless: Array[String]
 
@@ -30,15 +30,15 @@ func add_kin():
 	kin.need_work.connect(func(k): need_work.emit(k))
 	kin.change.connect(func(k): kin_changed.emit(k))
 	kin.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a))
-	controllers.append(kin)
-	unemployed.append(kin.id)
-	homeless.append(kin.id)
-	kin_added.emit(kin.id)
+	controllers[kin.get_id()]=kin
+	unemployed.append(kin.get_id())
+	homeless.append(kin.get_id())
+	kin_added.emit(kin.get_id())
 	
 
 func get_kin(id_):
 	if id_!=null:
-		return controllers[Entity.id_number(id_)]
+		return controllers[id_]
 
 
 
@@ -70,7 +70,7 @@ func work_kin(kin,queue):
 
 func tick_kin():
 	for npc in controllers:
-		npc.tick()
+		controllers[npc].tick()
 
 
 func _on_timer_temp_timeout() -> void:

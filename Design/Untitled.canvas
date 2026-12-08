@@ -1,0 +1,11 @@
+{
+	"nodes":[
+		{"id":"091f34a096a23058","x":-153,"y":-756,"width":400,"height":156,"type":"file","file":"Game Pillars.md"},
+		{"id":"5b842d6b137b7a74","x":-1000,"y":-360,"width":400,"height":400,"type":"file","file":"Gathering.md"},
+		{"id":"1432d18b5384e214","x":-440,"y":-360,"width":400,"height":400,"type":"file","file":"Building.md"},
+		{"id":"16459ab991252ebe","x":120,"y":-360,"width":400,"height":400,"type":"file","file":"Kin.md"},
+		{"id":"0219d0ca042b37c8","x":-720,"y":280,"width":400,"height":400,"type":"file","file":"Player_Input.md"},
+		{"id":"a80b98084cd8706f","x":680,"y":-360,"width":400,"height":400,"type":"file","file":"Natural_Resource.md"}
+	],
+	"edges":[]
+}

@@ -10,7 +10,7 @@ var current_state: String = "idle"
 var states:Array[String]=["idle","work","returning_home"]
 var task_queue:Array[Task]=[]
 var work_template: Array[Task] = []
-var id : String
+
 
 var current_task = null
 var idle_tick = 0
@@ -24,11 +24,8 @@ func get_name():
 	return model.name
 
 func _init(view_layer: Node,id_num) -> void:
-	id = ("k"+String.num_int64(id_num))
-	model = Kin.new(KIN_DATA.names[randi_range(0,3)],KIN_DATA,id)
+	model = Kin.new(KIN_DATA)
 	view = KIN_DATA.scene.instantiate()
-	view.position = model.position
-	view.id = id
 	view.connect("arrived",_on_view_arrived)
 	view_layer.add_child(view)
 	state_change("idle")
@@ -67,7 +64,7 @@ func do_task(task:Task):
 			model.inventory.transfer_to(task.target,task.resource,task.amount)
 			#print("Depositing",task.amount)
 			current_task=null
-	change.emit(id)		
+	change.emit(model.id)		
 	
 
 
@@ -85,7 +82,7 @@ func tick():
 			state_change("returning_home")
 			task_queue = [Task.go_to(model.home_marker)]
 			print("Returning Home")
-			change.emit(id)	
+			change.emit(model.id)	
 		else:
 			if current_state != "idle":
 				state_change("idle")
@@ -102,23 +99,26 @@ func assign_building(b_:String,type:BuildingData.Category,marker:Vector2):
 		BuildingData.Category.WORK:
 			model.work_building=b_
 			model.work_marker=marker
-			change.emit(id)
+			change.emit(model.id)
 			return true
 		BuildingData.Category.HOME:
 			model.home_building=b_
 			model.home_marker=marker
-			change.emit(id)
+			change.emit(model.id)
 			return true
 	return false
 
 func get_info():
-	return {"id":id,"name":model.name,"home":model.home_building,
+	return {"id":model.id,"name":model.name,"home":model.home_building,
 	"work":model.work_building,"icon":model.get_kin_icon(),
 	"task":current_task.get_info() if current_task!=null else "Idle"}
 
 func get_pos():
 	model.position=view.position
 	return model.position
+
+func get_id():
+	return model.id
 
 func _on_view_arrived():
 	model.position=view.position

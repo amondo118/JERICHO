@@ -16,8 +16,9 @@ signal building_changed(target_id: String)
 
 
 
-func add_building(res: BuildingData, pos: Vector2) -> BuildingController:
-	var c := BuildingController.new(res, pos, world,controllers.size())
+func add_building(data: BuildingData, pos: Vector2) -> BuildingController:
+	var c := BuildingController.new(data, pos)
+	%World.add_child(c.view)
 	c.give_task.connect(func( k): give_task.emit(k))
 	c.change.connect(func(bid): building_changed.emit(bid))
 	controllers[c.id] = c

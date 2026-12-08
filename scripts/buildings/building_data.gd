@@ -8,7 +8,7 @@ enum Category {WORK,HOME} #temp
 @export var scene : PackedScene
 @export var resources: Array[ResourceType]
 @export var cost : Dictionary[ResourceType,int]
-@export var starting_inventory:Dictionary[ResourceType,int]
+@export var starting_inventory:Dictionary[ResourceType,int]={}
 @export var max_storage : int
 @export var max_kin :int
 @export var job_title : String

@@ -550,6 +550,7 @@ script = ExtResource("18_gxtfn")
 position = Vector2(-217, -117)
 
 [node name="World" type="Node2D" parent="." unique_id=1025384851]
+unique_name_in_owner = true
 y_sort_enabled = true
 
 [connection signal="timeout" from="Timers/Timer-TEMP" to="Game/KinManager" method="_on_timer_temp_timeout"]
@@ -575,8 +576,7 @@ y_sort_enabled = true
 [connection signal="need_work" from="Game/KinManager" to="Game/LaborManager" method="_assign_work"]
 [connection signal="building_added" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
 [connection signal="building_changed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
-[connection signal="building_removed" from="Game/BuildingManager" to="Game/Registry" method="_on_register"]
-[connection signal="give_task" from="Game/BuildingManager" to="Game/LaborManager" method="_assign_work"]
+[connection signal="building_removed" from="Game/BuildingManager" to="Game/Registry" method="_on_unregister"]
 [connection signal="inventory_changed" from="Game/BuildingManager" to="Ui/Hud" method="_on_resource_changed"]
 [connection signal="deselected" from="Game/SelectionManager" to="Ui/Hud" method="_on_deselected"]
 [connection signal="selection_changed" from="Game/SelectionManager" to="Ui/Hud/SelectPanel" method="_on_select"]

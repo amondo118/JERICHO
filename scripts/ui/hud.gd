@@ -23,16 +23,16 @@ signal select_from_ui(id:String)
 
 
 
-func _on_resource_changed(resource_type: String, new_value: int) -> void:
-	match resource_type:
+func _on_resource_changed(resource_type: ResourceType, amount: int) -> void:
+	match resource_type.id:
 		"logs":
-			log_count.text = str(new_value)
+			log_count.text = str(amount)
 		"stone":
-			stone_count.text = str(new_value)
+			stone_count.text = str(amount)
 		"reeds":
-			reed_count.text = str(new_value)
+			reed_count.text = str(amount)
 		"firewood":
-			firewood_count.text = str(new_value)
+			firewood_count.text = str(amount)
 
 func _on_selected():
 	select_panel.visible = true

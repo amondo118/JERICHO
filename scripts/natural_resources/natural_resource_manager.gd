@@ -6,16 +6,10 @@ const TREE_DATA = preload("uid://cxt5gglap60b6")
 
 
 
-var tree_nodes: Dictionary[Node2D,NaturalResource]
+var nodes: Dictionary[Node2D,NaturalResource]
 
 
-func load_bootstrap(b:Resource):
-		for tree_pos in b.trees:
-			var t:Node2D = TREE_DATA.scene.instantiate()
-			t.position=tree_pos
-			tree_nodes[t]=NaturalResource.new(TREE_DATA,tree_pos)
-			tree_nodes[t].depleted.connect(_on_depleted)
-			world.add_child(t)
+
 
 func _ready():
 	pass
@@ -26,7 +20,7 @@ func get_nearest_pos(pos_:Vector2):
 	var nearest_dist = INF
 	
 	
-	for p in tree_nodes.values():
+	for p in nodes.values():
 		var dist =  p.position.distance_squared_to(pos_)
 		if dist < nearest_dist:
 			nearest_dist = dist
@@ -38,7 +32,7 @@ func get_nearest(pos_:Vector2):
 	var nearest_dist = INF
 	
 	
-	for p in tree_nodes.values():
+	for p in nodes.values():
 		var dist =  p.position.distance_squared_to(pos_)
 		if dist < nearest_dist:
 			nearest_dist = dist
@@ -49,10 +43,18 @@ func get_nearest(pos_:Vector2):
 
 	
 func _on_depleted(model: NaturalResource):
-	var node = tree_nodes.find_key(model)
+	var node = nodes.find_key(model)
 	if node != null:
-		tree_nodes.erase(node)
+		nodes.erase(node)
 		node.queue_free()
 
 func _on_managers_on_tick() -> void:
 	pass
+
+func initialize_resources():
+	for n:Node2D in %World.get_children():
+		if n is NaturalResourceView:
+			var model = NaturalResource.new(n.data,n.position)
+			n.model=model
+			nodes[n]=model
+			model.depleted.connect(_on_depleted)

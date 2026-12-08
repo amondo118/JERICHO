@@ -1,11 +1,15 @@
 class_name Inventory
-
+extends Component
 
 var resources :Dictionary
 var current_storage := 0
 var max_storage := 0
-signal depleted(type)
-signal changed(res,amount)
+signal depleted(res:ResourceType)
+signal changed(res:ResourceType, amount:int)
+
+static func d2i(dict:Dictionary,storageMax:int)->Inventory:
+	var inv = Inventory.new(dict,storageMax)
+	return inv
 
 func _init(_initial:Dictionary={},_storageMax:int=0):
 	max_storage=_storageMax
@@ -30,7 +34,7 @@ func remove(type :ResourceType, quantity:int) -> bool:
 	resources[type]-=quantity
 	current_storage-=quantity
 	if resources[type] == 0:
-		depleted.emit()
+		depleted.emit(type)
 		
 	changed.emit(type,-quantity)
 	return true
@@ -49,7 +53,7 @@ func transfer_to(other:Inventory,type :ResourceType, quantity:int)->bool:
 	if  has(type,quantity) and other.can_add(quantity):
 		remove(type,quantity)
 		other.add(type,quantity)
-		print("Added ",quantity)
+
 		return true
 	prints(has(type,quantity) , other.can_add(quantity),quantity,current_storage)
 	return false
@@ -58,7 +62,7 @@ func get_from(other:Inventory,type :ResourceType, quantity:int)->bool:
 	if  other.has(type,quantity) and can_add(quantity):
 		other.remove(type,quantity)
 		add(type,quantity)
-		print("Got ",quantity)
+
 		return true
 	prints(other.has(type,quantity) , can_add(quantity))
 	return false

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Game.md",
+                "file": "Architecture.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Game"
+              "title": "Architecture"
             }
           }
         ]
@@ -99,7 +99,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Game.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +117,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Game.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +159,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Game.md",
+                "file": "Untitled.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,6 +188,15 @@
   },
   "active": "91a412003c5fb456",
   "lastOpenFiles": [
-    "Game.md"
+    "Untitled.canvas",
+    "Untitled.md",
+    "Natural_Resource.md",
+    "Gathering.md",
+    "Kin.md",
+    "Building.md",
+    "Game Pillars.md",
+    "Player_Input.md",
+    "Untitled.base",
+    "Untitled 1.base"
   ]
 }

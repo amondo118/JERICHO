@@ -1,7 +1,8 @@
 extends Resource
 class_name NaturalResourceData
 
-@export var id :StringName
+enum Category { TREE, ROCK, ORE } #temp
+@export var category :Category
 @export var display_name: String
 @export var scene : PackedScene
 @export var resource : ResourceType

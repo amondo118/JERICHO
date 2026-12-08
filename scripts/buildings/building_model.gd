@@ -3,23 +3,23 @@ extends Entity
 
 
 var assigned_kin: Array[KinController] = []
-var data: BuildingData
+var building_data: BuildingData
 
 
-func _init(building_data: BuildingData, position_: Vector2 = Vector2.ZERO,_id:StringName=""):
-	super(building_data.starting_inventory.duplicate(),building_data.max_storage,position_,_id)
-	data = building_data
+func _init(data: BuildingData, position_:Vector2) -> void:
+	super(position_, Inventory.d2i(data.starting_inventory,data.max_storage), "b")
+	building_data = data
 	position = position_
 
 
 func get_id() -> StringName:
-	return data.id
+	return building_data.id
 
 func get_category() -> BuildingData.Category:
-	return data.category
+	return building_data.category
 
 func get_display_name() -> StringName:
-	return data.display_name
+	return building_data.display_name
 
 func add_kin(kin: KinController):
 	if kin not in assigned_kin:
@@ -29,16 +29,17 @@ func gather(target: NaturalResource) -> Array[Task]:
 	var task_queue: Array[Task] = [
 		Task.go_to(target.marker),
 		Task.get_from(target.inventory, target.resource, 1),
-		Task.go_to(position+data.marker_offset),
+		Task.go_to(position+building_data.marker_offset),
 		Task.deposit_to(inventory, target.resource, 1),
 	]
 	return task_queue
 	
 
-
+func get_marker() -> Vector2:
+	return position + building_data.marker_offset
 
 func get_building_icon() -> Texture:
-	return data.icon
+	return building_data.icon
 
 func get_job_title() -> StringName:
-	return data.job_title
+	return building_data.job_title
