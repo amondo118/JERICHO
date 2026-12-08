@@ -21,9 +21,9 @@ func add_building(data: BuildingData, pos: Vector2) -> BuildingController:
 	%World.add_child(c.view)
 	c.give_task.connect(func( k): give_task.emit(k))
 	c.change.connect(func(bid): building_changed.emit(bid))
-	controllers[c.id] = c
-	building_added.emit(c.id)
-	c.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a); building_changed.emit(c.id))
+	controllers[c.get_id()] = c
+	building_added.emit(c.get_id())
+	c.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a); building_changed.emit(c.get_id()))
 
 	return c
 

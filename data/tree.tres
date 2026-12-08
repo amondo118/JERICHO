@@ -7,7 +7,6 @@
 
 [resource]
 script = ExtResource("1_8hkah")
-id = &"tree"
 display_name = "Tree"
 scene = ExtResource("2_b1ljr")
 resource = ExtResource("1_0vk3c")

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dnkp0qwyqtp7j"]
 
 [ext_resource type="Texture2D" uid="uid://bqouwn6ai5opd" path="res://assets/Tree.png" id="1_gtca3"]
+[ext_resource type="Script" uid="uid://bgty4gl5nq27b" path="res://scripts/natural_resources/natural_resource_view.gd" id="1_vplca"]
 
 [node name="Tree" type="Node2D" unique_id=1886322220]
+script = ExtResource("1_vplca")
 
 [node name="Tree" type="Sprite2D" parent="." unique_id=1922252646]
 position = Vector2(0, -24)
@@ -14,4 +16,5 @@ radius = 0.54
 vertices = PackedVector2Array(-5, -1, -4, 3, 1, 4, 4, 2, 4, -1, -4, -1)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1118826682]
+unique_name_in_owner = true
 position = Vector2(4, 1)

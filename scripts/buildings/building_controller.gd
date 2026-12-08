@@ -1,5 +1,5 @@
 class_name BuildingController
-extends Node
+
 
 
 
@@ -10,13 +10,13 @@ signal change(target_id: String)
 
 var model: Building
 var view: BuildingView
-var id : StringName
+
 
 func _init(data: BuildingData, pos: Vector2):
 	model = Building.new(data,pos)
 	view = data.scene.instantiate()
 	view.position = pos
-	view.id = id
+	view.id = model.id
 
 func can_assign_kin() -> bool:
 	return model.assigned_kin.size() < model.data.max_kin
@@ -24,7 +24,7 @@ func can_assign_kin() -> bool:
 func assign_kin(kin: KinController) -> bool:
 	if can_assign_kin() and kin not in model.assigned_kin:
 		model.add_kin(kin)
-		change.emit(id)
+		change.emit(model.get_id())
 		give_task.emit(kin)
 		return true
 	return false
@@ -40,6 +40,9 @@ func get_name():
 	return model.get_display_name()
 
 func get_info():
-	return {"id":id,"name":model.get_display_name(),"icon":model.get_building_icon(),
+	return {"id":model.get_id(),"name":model.get_display_name(),"icon":model.get_building_icon(),
 	"kin_label":"Workers " if model.get_category()==BuildingData.Category.WORK else "Residents: ",
 	"kin_count":String.num_int64(model.assigned_kin.size()),"job":model.get_job_title(),"inventory":model.inventory.get_inventory_string()}
+
+func get_id():
+	return model.get_id()

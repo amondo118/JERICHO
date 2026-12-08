@@ -7,11 +7,11 @@ var max_storage := 0
 signal depleted(res:ResourceType)
 signal changed(res:ResourceType, amount:int)
 
-static func d2i(dict:Dictionary,storageMax:int)->Inventory:
-	var inv = Inventory.new(dict,storageMax)
-	return inv
 
-func _init(_initial:Dictionary={},_storageMax:int=0):
+
+func _init(id:StringName,_initial:Dictionary={},_storageMax:int=0):
+	entity=id
+	current_storage=0
 	max_storage=_storageMax
 	if _initial.is_empty():
 		return

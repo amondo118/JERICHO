@@ -1,7 +1,7 @@
 extends Node
 
-const BootstrapData = preload("res://scripts/game/bootstrap_data.gd")
 
+@export var bootstrap : Resource
 
 
 @onready var kin_manager: Node = $KinManager
@@ -15,11 +15,12 @@ signal on_tick
 
 
 func _ready() -> void:
-	load_bootstrap(BootstrapData)
+	load_bootstrap(bootstrap)
 	
 	
 func load_bootstrap(b:Resource):
 	kin_manager.load_bootstrap(b)
+	resource_manager.initialize_resources()
 	
 
 

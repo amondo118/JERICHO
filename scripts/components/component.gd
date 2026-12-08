@@ -1,14 +1,12 @@
 extends RefCounted
 class_name Component
 
-var id : StringName
-var entity: Entity
-signal change(id:String)
+var entity: StringName
+signal change(args:Array)
 
 func _init(entity_:Entity) -> void:
-	entity=entity_
-	id = entity.id + "_" + StringName(self.get_class())
-	change.connect(entity.on_component_change)
+	entity=entity_.get_id()
+
 
 func on_added()-> void:
 	pass

@@ -13,7 +13,8 @@ var kin_data :KinData
 #var priorities
 
 func _init(data:KinData,_position:Vector2=Vector2(0.0,0.0)):
-	super(_position,Inventory.d2i(data.starting_inventory,data.max_storage),"k")
+	super(_position,"k")
+	inventory = Inventory.new(id,data.starting_inventory,data.max_storage)
 	name = data.names.pick_random()
 	kin_data = data
 	

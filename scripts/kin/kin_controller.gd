@@ -1,6 +1,5 @@
 class_name KinController
 
-const KIN_DATA = preload("uid://c5cja1iwxlrvd")
 
 
 
@@ -23,11 +22,12 @@ signal change(kin_id:String)
 func get_name():
 	return model.name
 
-func _init(view_layer: Node,id_num) -> void:
-	model = Kin.new(KIN_DATA)
-	view = KIN_DATA.scene.instantiate()
+func _init(data_:KinData,p:=Vector2(0.0,0.0)) -> void:
+	model = Kin.new(data_,p)
+	view = data_.scene.instantiate()
+	view.position = p
+	view.id = model.id
 	view.connect("arrived",_on_view_arrived)
-	view_layer.add_child(view)
 	state_change("idle")
 	
 	
@@ -119,6 +119,8 @@ func get_pos():
 
 func get_id():
 	return model.id
+
+
 
 func _on_view_arrived():
 	model.position=view.position

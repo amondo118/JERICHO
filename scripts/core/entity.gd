@@ -10,8 +10,7 @@ static var id_counter : int = 0
 signal inventory_changed(res:ResourceType,amount:int)
 
 
-func _init(position_:Vector2, starting_inventory:Inventory, prefix:StringName):
-	inventory=starting_inventory
+func _init(position_:Vector2, prefix:StringName):
 	position = position_
 	id = generate_id(prefix)
 

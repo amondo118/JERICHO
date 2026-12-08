@@ -1,7 +1,7 @@
 extends Node
 class_name NaturalResourceManager
 
-const TREE_DATA = preload("uid://cxt5gglap60b6")
+
 @onready var world: Node2D = $"../../World"
 
 
@@ -54,7 +54,6 @@ func _on_managers_on_tick() -> void:
 func initialize_resources():
 	for n:Node2D in %World.get_children():
 		if n is NaturalResourceView:
-			var model = NaturalResource.new(n.data,n.position)
-			n.model=model
+			var model = NaturalResource.new(n)
 			nodes[n]=model
 			model.depleted.connect(_on_depleted)

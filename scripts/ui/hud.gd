@@ -25,11 +25,11 @@ signal select_from_ui(id:String)
 
 func _on_resource_changed(resource_type: ResourceType, amount: int) -> void:
 	match resource_type.id:
-		"logs":
+		"log":
 			log_count.text = str(amount)
 		"stone":
 			stone_count.text = str(amount)
-		"reeds":
+		"reed":
 			reed_count.text = str(amount)
 		"firewood":
 			firewood_count.text = str(amount)

@@ -11,18 +11,17 @@ func _on_hud_assign_kin_to(target: String) -> void:
 	var b :BuildingController = building_manager.get_controller(target)
 	if b == null:
 		return
-	var k_id: KinController = kin_manager.get_unassigned(b.get_category())
-	if k_id == null:
+	var k: KinController = kin_manager.get_controller(kin_manager.get_unassigned(b.get_category()))
+	if k == null:
 		return
 	
 	if not b.can_assign_kin():
 		return
-	if kin_manager.assign_kin(k_id.id, target,b.get_category(),b.get_marker()):
-		if building_manager.assign_kin(target, kin_manager.get_kin(k_id)):
-			_assign_work(k_id)
-		
-			print(kin_manager.get_kin(k_id).model.name + " assigned to " + b.get_name() + " as " + "work" if b.get_category()==BuildingData.Category.WORK else "home")
-	
+	if kin_manager.assign_kin(k.id, target,b.get_category(),b.get_marker()):
+		if building_manager.assign_kin(target, kin_manager.get_controller(k.id)):
+			_assign_work(k.get_id())
+			print(kin_manager.get_controller(k.id).get_name() + " assigned to " + b.get_name() + " as " + "work" if b.get_category()==BuildingData.Category.WORK else "home")
+
 
 
 func _assign_work(kin: KinController):
