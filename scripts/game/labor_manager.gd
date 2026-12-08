@@ -17,10 +17,10 @@ func _on_hud_assign_kin_to(target: String) -> void:
 	
 	if not b.can_assign_kin():
 		return
-	if kin_manager.assign_kin(k.id, target,b.get_category(),b.get_marker()):
-		if building_manager.assign_kin(target, kin_manager.get_controller(k.id)):
-			_assign_work(k.get_id())
-			print(kin_manager.get_controller(k.id).get_name() + " assigned to " + b.get_name() + " as " + "work" if b.get_category()==BuildingData.Category.WORK else "home")
+	if kin_manager.assign_kin(k.get_id(), target,b.get_category(),b.get_marker()):
+		if building_manager.assign_kin(target, kin_manager.get_controller(k.get_id())):
+			_assign_work(kin_manager.get_controller(k.get_id()))
+			print(kin_manager.get_controller(k.get_id()).get_name() + " assigned to " + b.get_name() + " as " +( "work" if b.get_category()==BuildingData.Category.WORK else "home"))
 
 
 

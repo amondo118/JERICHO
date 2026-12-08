@@ -25,7 +25,7 @@ func get_nearest_pos(pos_:Vector2):
 		if dist < nearest_dist:
 			nearest_dist = dist
 			nearest = p.position
-	return nearest.marker
+	return nearest
 	
 func get_nearest(pos_:Vector2):
 	var nearest = null

@@ -39,7 +39,7 @@ func add_kin():
 	
 
 func get_controller(id_):
-	if id_!=null:
+	if id_!="":
 		return controllers[id_]
 
 

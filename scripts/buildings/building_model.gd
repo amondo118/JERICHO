@@ -13,8 +13,6 @@ func _init(data_: BuildingData, position_:Vector2) -> void:
 	position = position_
 
 
-func get_id() -> StringName:
-	return data.id
 
 func get_category() -> BuildingData.Category:
 	return data.category

@@ -29,3 +29,6 @@ func on_component_change(id:String):
 	match id:
 		"inventory":
 			inventory_changed.emit()
+
+func get_id() -> StringName:
+	return id

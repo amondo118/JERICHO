@@ -46,3 +46,6 @@ func get_info():
 
 func get_id():
 	return model.get_id()
+
+func get_marker():
+	return model.get_marker()

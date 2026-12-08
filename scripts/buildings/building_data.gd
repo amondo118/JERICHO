@@ -2,7 +2,7 @@ extends Resource
 class_name BuildingData
 
 enum Category {WORK,HOME} #temp
-@export var id : StringName
+@export var type_id : StringName
 @export var display_name : StringName
 @export var icon : CompressedTexture2D
 @export var scene : PackedScene
