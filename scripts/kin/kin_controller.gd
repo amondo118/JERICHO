@@ -27,9 +27,12 @@ func _init(data_:KinData,p:=Vector2(0.0,0.0)) -> void:
 	view = data_.scene.instantiate()
 	view.position = p
 	view.id = model.id
-	view.connect("arrived",_on_view_arrived)
+	model.position = p
 	state_change("idle")
 	
+func init():
+	model.walk_component = Walk.new(model.id,view)
+	model.walk_component.arrived.connect(_on_arrived)
 	
 func state_change(state_to: String): 
 	match state_to:
@@ -52,7 +55,7 @@ func work_queue(queue:Array[Task]):
 func do_task(task:Task):
 	match task.type:
 		Task.Type.GO_TO:
-			view.go_to(task.target)
+			model.walk_component.go_to(task.target)
 			#print("Going")
 		Task.Type.GET_FROM:
 		
@@ -120,8 +123,6 @@ func get_pos():
 func get_id():
 	return model.id
 
-
-
-func _on_view_arrived():
-	model.position=view.position
-	current_task=null
+func _on_arrived():
+	if current_task != null:
+		do_task(current_task)

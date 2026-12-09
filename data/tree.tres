@@ -13,6 +13,6 @@ resource = ExtResource("1_0vk3c")
 starting_inventory = Dictionary[ExtResource("2_8vh7l"), int]({
 ExtResource("1_0vk3c"): 1
 })
-max_storage = 4
+max_storage = 1
 marker_offset = Vector2(0, 1)
 metadata/_custom_type_script = "uid://b5g7lhhqfcsdu"

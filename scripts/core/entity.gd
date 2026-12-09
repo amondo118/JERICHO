@@ -3,11 +3,12 @@ class_name Entity
 var id : StringName
 var position : Vector2
 var inventory : Inventory
+var gatherable : Gatherable
 
 static var id_counter : int = 0
 
 
-signal inventory_changed(res:ResourceType,amount:int)
+
 
 
 func _init(position_:Vector2, prefix:StringName):
@@ -25,10 +26,6 @@ static func generate_id(prefix:StringName)->StringName:
 	id_counter += 1
 	return id
 
-func on_component_change(id:String):
-	match id:
-		"inventory":
-			inventory_changed.emit()
 
 func get_id() -> StringName:
 	return id

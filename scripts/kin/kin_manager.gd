@@ -28,11 +28,12 @@ func _process(_delta):
 
 func add_kin():
 	var kin = KinController.new(KIN)
+	controllers[kin.get_id()]=kin
+	world.add_child(kin.view)
+	kin.init()
 	kin.need_work.connect(func(k): need_work.emit(k))
 	kin.change.connect(func(k): kin_changed.emit(k))
 	kin.model.inventory.changed.connect(func(r,a): inventory_changed.emit(r,a))
-	controllers[kin.get_id()]=kin
-	world.add_child(kin.view)
 	unemployed.append(kin.get_id())
 	homeless.append(kin.get_id())
 	kin_added.emit(kin.get_id())

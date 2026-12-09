@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Architecture.md",
+                "file": "Game Pillars.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Architecture"
+              "title": "Game Pillars"
             }
           }
         ]
@@ -188,13 +188,14 @@
   },
   "active": "91a412003c5fb456",
   "lastOpenFiles": [
+    "Kin.md",
+    "Game Pillars.md",
+    "Gathering.md",
+    "Architecture.md",
     "Untitled.canvas",
     "Untitled.md",
     "Natural_Resource.md",
-    "Gathering.md",
-    "Kin.md",
     "Building.md",
-    "Game Pillars.md",
     "Player_Input.md",
     "Untitled.base",
     "Untitled 1.base"

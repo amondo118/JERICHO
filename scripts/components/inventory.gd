@@ -1,7 +1,7 @@
 class_name Inventory
 extends Component
 
-var resources :Dictionary
+var resources :Dictionary[ResourceType,int] = {}
 var current_storage := 0
 var max_storage := 0
 signal depleted(res:ResourceType)
@@ -9,34 +9,37 @@ signal changed(res:ResourceType, amount:int)
 
 
 
-func _init(id:StringName,_initial:Dictionary={},_storageMax:int=0):
-	entity=id
+func _init(entity:StringName,_initial:Dictionary={},_storageMax:int=0):
+	super(entity)
+	id="inventory"
 	current_storage=0
 	max_storage=_storageMax
-	if _initial.is_empty():
-		return
-	for res in _initial:
-		add(res,_initial[res])
+	if _initial.size()>0:
+		for res in _initial.keys():
+			add(res,_initial[res])
 
 
 func add(type :ResourceType, quantity:int) -> bool:
-	if quantity<=0 or current_storage + quantity > max_storage:
+	if quantity<=0 or not can_add(quantity):
 		return false
-	resources[type]=resources.get(type,0)+quantity
+	if resources.has(type):
+		resources[type]+=quantity
+	else:
+		resources[type]=quantity
 	current_storage+=quantity
 	changed.emit(type,quantity)
 	return true
-	
-func remove(type :ResourceType, quantity:int) -> bool:
-	if quantity<= 0 or not resources.has(type) or resources[type]<quantity:
-		return false
 
+func remove(type :ResourceType, quantity:int) -> bool:
+	if quantity<=0 or not has(type,quantity):
+		return false
 	resources[type]-=quantity
 	current_storage-=quantity
-	if resources[type] == 0:
-		depleted.emit(type)
-		
 	changed.emit(type,-quantity)
+	if resources[type]==0:
+		resources.erase(type)
+		if current_storage==0:
+			depleted.emit(type)
 	return true
 	
 func amount(type :ResourceType) -> int:

@@ -10,6 +10,13 @@ var nodes: Dictionary[Node2D,NaturalResource]
 
 
 
+func initialize_resources():
+	for n:Node2D in %World.get_children():
+		if n is NaturalResourceView:
+			var model = NaturalResource.new(n.data,n.position)
+			nodes[n]=model
+			model.depleted.connect(_on_depleted)
+
 
 func _ready():
 	pass
@@ -43,17 +50,12 @@ func get_nearest(pos_:Vector2):
 
 	
 func _on_depleted(model: NaturalResource):
-	var node = nodes.find_key(model)
-	if node != null:
-		nodes.erase(node)
-		node.queue_free()
+	for n in nodes.keys():
+		if nodes[n]==model:
+			nodes.erase(n)
+			n.queue_free()
+			print("Depleted3")
+			break
 
 func _on_managers_on_tick() -> void:
 	pass
-
-func initialize_resources():
-	for n:Node2D in %World.get_children():
-		if n is NaturalResourceView:
-			var model = NaturalResource.new(n)
-			nodes[n]=model
-			model.depleted.connect(_on_depleted)

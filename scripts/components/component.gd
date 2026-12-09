@@ -1,11 +1,12 @@
 extends RefCounted
 class_name Component
 
+var id:StringName
 var entity: StringName
-signal change(args:Array)
+signal change(id:StringName)
 
-func _init(entity_:Entity) -> void:
-	entity=entity_.get_id()
+func _init(entity_:StringName) -> void:
+	entity=entity_
 
 
 func on_added()-> void:
