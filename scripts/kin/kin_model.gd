@@ -10,7 +10,7 @@ var home_building : String
 var kin_data :KinData
 
 var walk_component:Walk
-#var priorities
+
 
 func _init(data:KinData,_position:Vector2=Vector2(0.0,0.0)):
 	super(_position,"k")

@@ -54,7 +54,7 @@ func _on_depleted(model: NaturalResource):
 		if nodes[n]==model:
 			nodes.erase(n)
 			n.queue_free()
-			print("Depleted3")
+			#print("Depleted3")
 			break
 
 func _on_managers_on_tick() -> void:

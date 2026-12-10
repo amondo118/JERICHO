@@ -43,8 +43,9 @@ func get_controller(id_):
 	if id_!="":
 		return controllers[id_]
 
-
-
+func _physics_process(_delta):
+	pass
+	
 func on_tick():#ticker
 	tick_kin()
 	

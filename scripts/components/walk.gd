@@ -19,7 +19,7 @@ func _init(entity_:StringName,view_:Node2D) -> void:
 	id="mover"
 	view = view_
 	agent = view.get_node("NavigationAgent2D")
-	print("agent: ",agent)
+	#print("agent: ",agent)
 	
 
 func go_to(target_:Vector2):
@@ -28,11 +28,6 @@ func go_to(target_:Vector2):
 	state = State.walk
 
 
-func physics_process(_delta):
-	if state == State.walk:
-		walk()
-	elif state == State.idle:
-		wander()
 
 func wander():
 	var random_offset = Vector2(randf_range(-wander_radius, wander_radius), randf_range(-wander_radius, wander_radius))
@@ -43,7 +38,8 @@ func wander():
 func walk():
 	if agent.is_navigation_finished():
 		view.set_state(State.idle)
-		arrived.emit(position)
+		position=view.position
+		arrived.emit()
 	else:
 		var next_position = agent.get_next_path_position()
 		var direction = (next_position - view.global_position).normalized()

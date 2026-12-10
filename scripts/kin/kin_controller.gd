@@ -27,12 +27,14 @@ func _init(data_:KinData,p:=Vector2(0.0,0.0)) -> void:
 	view = data_.scene.instantiate()
 	view.position = p
 	view.id = model.id
+	
 	model.position = p
 	state_change("idle")
 	
 func init():
 	model.walk_component = Walk.new(model.id,view)
 	model.walk_component.arrived.connect(_on_arrived)
+	view.set_walk(model.walk_component)
 	
 func state_change(state_to: String): 
 	match state_to:
@@ -45,7 +47,7 @@ func state_change(state_to: String):
 			pass
 
 	current_state = state_to
-	print(current_state)
+	#(current_state)
 
 func work_queue(queue:Array[Task]):
 	work_template = queue.duplicate()
@@ -56,11 +58,11 @@ func do_task(task:Task):
 	match task.type:
 		Task.Type.GO_TO:
 			model.walk_component.go_to(task.target)
-			#print("Going")
+			#("Going")
 		Task.Type.GET_FROM:
 		
 			model.inventory.get_from(task.target,task.resource,task.amount)
-			#print("Getting",task.amount)
+			#("Getting",task.amount)
 			current_task=null
 		Task.Type.DEPOSIT_TO:
 	
@@ -84,7 +86,7 @@ func tick():
 				and view.position.distance_to(model.home_marker) > 10:
 			state_change("returning_home")
 			task_queue = [Task.go_to(model.home_marker)]
-			print("Returning Home")
+			#("Returning Home")
 			change.emit(model.id)	
 		else:
 			if current_state != "idle":
@@ -124,5 +126,4 @@ func get_id():
 	return model.id
 
 func _on_arrived():
-	if current_task != null:
-		do_task(current_task)
+	current_task=null
