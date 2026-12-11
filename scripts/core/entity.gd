@@ -10,7 +10,6 @@ static var id_counter : int = 0
 
 
 
-
 func _init(position_:Vector2, prefix:StringName):
 	position = position_
 	id = generate_id(prefix)

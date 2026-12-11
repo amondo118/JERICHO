@@ -7,15 +7,10 @@ var view : CharacterBody2D
 var model : Kin
 var current_state: String = "idle"
 var states:Array[String]=["idle","work","returning_home"]
-var task_queue:Array[Task]=[]
 var work_template: Array[Task] = []
-
-
-var current_task = null
 var idle_tick = 0
 
-
-signal need_work(kin:KinController)
+signal need_work(k:StingName)
 signal change(kin_id:String)
 
 
@@ -32,7 +27,7 @@ func _init(data_:KinData,p:=Vector2(0.0,0.0)) -> void:
 	state_change("idle")
 	
 func init():
-	model.walk_component = Walk.new(model.id,view)
+	model.walk_component = Walk.new(model.id,view,model.kin_data.speed)
 	model.walk_component.arrived.connect(_on_arrived)
 	view.set_walk(model.walk_component)
 	
@@ -51,26 +46,10 @@ func state_change(state_to: String):
 
 func work_queue(queue:Array[Task]):
 	work_template = queue.duplicate()
-	task_queue=queue.duplicate()
+	model.task_runner.task_queue=queue.duplicate()
 	state_change("work")
 
-func do_task(task:Task):
-	match task.type:
-		Task.Type.GO_TO:
-			model.walk_component.go_to(task.target)
-			#("Going")
-		Task.Type.GET_FROM:
-		
-			model.inventory.get_from(task.target,task.resource,task.amount)
-			#("Getting",task.amount)
-			current_task=null
-		Task.Type.DEPOSIT_TO:
-	
-			model.inventory.transfer_to(task.target,task.resource,task.amount)
-			#print("Depositing",task.amount)
-			current_task=null
-	change.emit(model.id)		
-	
+
 
 
 func tick():
@@ -78,10 +57,10 @@ func tick():
 		return
 
 	# Repeat the saved work loop when the queue runs out
-	if task_queue.is_empty() and current_state == "work":
+	if model.task_queue.is_empty() and current_state == "work":
 		need_work.emit(self)
 
-	if task_queue.is_empty():
+	if model.task_queue.is_empty():
 		if current_state == "idle" and idle_tick >= 5 and model.home_building != null \
 				and view.position.distance_to(model.home_marker) > 10:
 			state_change("returning_home")
@@ -91,7 +70,7 @@ func tick():
 		else:
 			if current_state != "idle":
 				state_change("idle")
-				view.wander()
+				model.walk_component.wander()
 			idle_tick += 1
 			return
 
@@ -116,7 +95,7 @@ func assign_building(b_:String,type:BuildingData.Category,marker:Vector2):
 func get_info():
 	return {"id":model.id,"name":model.name,"home":model.home_building,
 	"work":model.work_building,"icon":model.get_kin_icon(),
-	"task":current_task.get_info() if current_task!=null else "Idle"}
+	"task":current_task.get_info() if model.task_runner.current_task!=null else "Idle"}
 
 func get_pos():
 	model.position=view.position
@@ -125,5 +104,5 @@ func get_pos():
 func get_id():
 	return model.id
 
-func _on_arrived():
-	current_task=null
+func _on_arrived(pos:Vector2):
+	model.position=pos

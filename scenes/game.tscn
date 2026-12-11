@@ -53,6 +53,7 @@ one_shot = true
 autostart = true
 
 [node name="Tick" type="Timer" parent="Timers" unique_id=378928377]
+wait_time = 0.5
 autostart = true
 
 [node name="Env" type="Node2D" parent="." unique_id=2053551599]

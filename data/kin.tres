@@ -14,4 +14,5 @@ ExtResource("2_m3rfq"): 0
 })
 max_storage = 1
 icon = ExtResource("1_2qs7d")
+speed = 100
 metadata/_custom_type_script = "uid://xjj0pim15hgl"
