@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Game Pillars.md",
+                "file": "Resources.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Game Pillars"
+              "title": "Resources"
             }
           }
         ]
@@ -188,16 +188,37 @@
   },
   "active": "91a412003c5fb456",
   "lastOpenFiles": [
-    "Kin.md",
+    "Natural_Resource.md.tmp.21926.d57575eaf12b",
+    "MVP.md.tmp.21926.cfd69b5ee194",
+    "Needs.md.tmp.21926.287beaf745a1",
+    "Workshops.md.tmp.21926.6ed307705ad8",
+    "Resources.md.tmp.21926.ca034c1361e1",
+    "Design Map.canvas",
+    "Untitled.canvas",
     "Game Pillars.md",
+    "Game Pillars.md.tmp.13713.83ec5112e19b",
+    "Game Pillars.md.tmp.13713.63fc7c557b90",
+    "Kin.md.tmp.13713.34b4f13bf89d",
+    "MVP.md.tmp.13713.cb81efd53a32",
+    "MVP.md.tmp.13713.1588053a52fc",
+    "MVP.md.tmp.13713.ac97227db701",
+    "Opening.md",
+    "Belief.md",
+    "Resources.md",
+    "Data_Architecture.md",
+    "Tower.md",
+    "Needs.md",
+    "Knowledge.md",
+    "Rites.md",
+    "Afterlife.md",
+    "Building.md",
+    "MVP.md",
+    "Commons.md",
+    "Kin.md",
     "Gathering.md",
     "Architecture.md",
-    "Untitled.canvas",
     "Untitled.md",
     "Natural_Resource.md",
-    "Building.md",
-    "Player_Input.md",
-    "Untitled.base",
-    "Untitled 1.base"
+    "Player_Input.md"
   ]
 }

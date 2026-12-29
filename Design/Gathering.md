@@ -5,6 +5,8 @@ Using [[Player_Input]] to command unassigned [[Kin]] to do the job.
 
 Building assignment to do the job repeatedly.
 
+Gathered goods go to the [[Commons]] store.
+
 
 ---
 
