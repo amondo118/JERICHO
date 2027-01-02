@@ -44,7 +44,8 @@ func get_view(bid:StringName) -> Node2D:
 	return c.view if c else null
 
 func assign_kin(bid:StringName, kin: KinController) -> bool:
-	return get_controller(bid).workplace.assign_kin(kin)
+	var c =get_controller(bid)
+	return c.model.workplace.assign_kin(kin) if c.get_category()==BuildingData.Category.WORK else c.model.home.assign_kin(kin)
 
 	
 

@@ -1,7 +1,8 @@
 extends Resource
 class_name BuildingData
 
-enum Category {WORK,HOME} #temp
+enum Components{WORKPLACE,HOME}
+enum Category{WORK,HOME}
 @export var type_id : StringName
 @export var display_name : StringName
 @export var icon : CompressedTexture2D
@@ -12,6 +13,7 @@ enum Category {WORK,HOME} #temp
 @export var max_storage : int
 @export var max_kin :int
 @export var job_title : String
-@export var category : Category
+@export var components : Array[Components] 
+@export var category: Category
 @export var marker_offset : Vector2
 @export var footprint :Array[Vector2i]

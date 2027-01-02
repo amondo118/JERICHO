@@ -15,7 +15,7 @@ func _on_hud_assign_kin_to(target: String) -> void:
 	if k == null:
 		return
 	
-	if not b.workplace.can_assign_kin():
+	if not (b.model.workplace.can_assign_kin() if b.get_category()==BuildingData.Category.WORK else b.model.home.can_assign_kin()):
 		return
 	if kin_manager.assign_kin(k.get_id(), target,b.get_category(),b.get_marker()):
 		if building_manager.assign_kin(target, kin_manager.get_controller(k.get_id())):
@@ -31,4 +31,4 @@ func _assign_work(kin: KinController):
 	var tree = resource_manager.get_nearest(b.get_marker())
 	if tree == null:
 		return
-	kin.work_queue(b.workplace.gather(tree))
+	kin.work_queue(b.model.workplace.gather(tree))

@@ -10,11 +10,6 @@ script = ExtResource("1_v8jc2")
 position = Vector2(0, -24)
 texture = ExtResource("2_7lnxj")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1879021502]
-position = Vector2(-3, 3)
-radius = 0.54
-vertices = PackedVector2Array(-5, -1, -4, 3, 1, 4, 4, 2, 4, -1, -4, -1)
-
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1118826682]
 unique_name_in_owner = true
-position = Vector2(4, 1)
+position = Vector2(-3, 5)

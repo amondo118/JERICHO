@@ -4,20 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://cem1rbfbnetfx" path="res://entities/buildings/loggingcamp.png" id="2_dsir0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q7vqg"]
-size = Vector2(56, 49)
+size = Vector2(41.533176, 45.560635)
 
 [node name="LoggingCamp" type="Node2D" unique_id=970335192 groups=["Buildings"]]
 script = ExtResource("1_px5lg")
 
 [node name="Loggingcamp" type="Sprite2D" parent="." unique_id=1778409730]
+position = Vector2(-0.6573105, -1.5981522)
 texture = ExtResource("2_dsir0")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=995769580]
-position = Vector2(-4, 0)
+position = Vector2(-11.093819, 6.1784935)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1803378951]
-position = Vector2(-12, 4)
+position = Vector2(-19.093819, 10.1784935)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=512453531]
-position = Vector2(14, -6.5)
+position = Vector2(19.067484, -10.162735)
 shape = SubResource("RectangleShape2D_q7vqg")

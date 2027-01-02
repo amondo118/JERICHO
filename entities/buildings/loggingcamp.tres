@@ -18,5 +18,7 @@ ExtResource("2_lmlwf"): 0
 max_storage = 4
 max_kin = 2
 job_title = "Gatherer"
+components = Array[int]([0])
 marker_offset = Vector2(1, 1)
+footprint = Array[Vector2i]([Vector2i(-16, 0), Vector2i(0, 0), Vector2i(16, 0)])
 metadata/_custom_type_script = "uid://yppk5l6awcjg"

@@ -8,6 +8,8 @@ var position:Vector2
 var data:BuildingData
 var inventory:Inventory
 
+
+
 func _init(entity_:StringName,inv:Inventory,pos:Vector2,data_:BuildingData) -> void:
 	super(entity_)
 	position=pos

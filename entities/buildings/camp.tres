@@ -12,6 +12,7 @@ icon = ExtResource("1_yywo4")
 scene = ExtResource("1_iou0j")
 max_kin = 2
 job_title = "Rest"
+components = Array[int]([1])
 category = 1
 marker_offset = Vector2(-5, 14)
 footprint = Array[Vector2i]([Vector2i(-16, 0), Vector2i(0, 0)])

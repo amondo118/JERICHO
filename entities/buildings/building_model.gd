@@ -4,6 +4,9 @@ extends Entity
 
 var data: BuildingData
 
+var workplace:WorkPlace
+var home:Home
+var footprint
 
 func _init(data_: BuildingData, position_:Vector2) -> void:
 	super(position_, "b")

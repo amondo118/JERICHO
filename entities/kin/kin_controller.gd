@@ -66,7 +66,7 @@ func assign_building(b_:String,type:BuildingData.Category,marker:Vector2):
 			change.emit(model.id)
 			return true
 		BuildingData.Category.HOME:
-			model.home.assign(b_,marker)
+			model.resident.assign(b_,marker)
 			change.emit(model.id)
 			return true
 	return false
